@@ -1,0 +1,76 @@
+{
+  "reviewed_on": "2026-12-20",
+  "scope": "Documentation comparison and selected-source inspection. No executable, live-game, network-runtime or physical-device validation.",
+  "trees": [
+    {
+      "repo": "LungJuiceCough/auxhud",
+      "git_tree_sha": "a05a9749a1933575ad0e2a82df8cd45362424db6"
+    },
+    {
+      "repo": "SubliminalsTV-Projects/sc-overlay",
+      "git_tree_sha": "b156a8ef15ed943fc322372ba75ebd1945c2a925"
+    },
+    {
+      "repo": "cig-oss/sc-stardeck-plugin",
+      "git_tree_sha": "8e7c47f9f8834e31eb4363d9aff0d7fbd1ffc78b"
+    },
+    {
+      "repo": "citizenspooner/SpoonerSystems-Beta",
+      "git_tree_sha": "f420773b4b6e111ad97e1bd29091b09a6b0ae8e1"
+    },
+    {
+      "repo": "TirolaBua/Starmetry",
+      "git_tree_sha": "1707f807ddf01c511f747f9a6fdee727ae487149"
+    },
+    {
+      "repo": "ShipBit/wingman-ai",
+      "git_tree_sha": "34f3a80407bfb6ad27fd43520969f4a2c1f6745c"
+    },
+    {
+      "repo": "Boomer42/linux-citizen-plugin",
+      "git_tree_sha": "2f1813f641b6d627e53a3cf119c3cf751f370277"
+    },
+    {
+      "repo": "dembadger/star-citizen-mobiglass",
+      "git_tree_sha": "24158d927dde7079cf2999ea19472dde651779b6"
+    }
+  ],
+  "note": "These are Git tree object IDs, not commit IDs. Individual branch reads may span upstream updates. Re-resolve and pin exact supported artifacts before implementation.",
+  "files": [
+    {
+      "repository": "cig-oss/sc-stardeck-plugin",
+      "path": "README.md",
+      "blob_sha": "f15dbcafaa4b80ce6ee88ca79d9e551076d37894"
+    },
+    {
+      "repository": "cig-oss/sc-stardeck-plugin",
+      "path": "crates/sc-telemetry-proto/proto/sc/game/telemetry/v1/api.proto",
+      "blob_sha": "37d108bfbfcd1f46a417e628ec3a1301782db946"
+    },
+    {
+      "repository": "cig-oss/sc-stardeck-plugin",
+      "path": "crates/sc-telemetry-proto/proto/sc/game/telemetry/v1/types.proto",
+      "blob_sha": "608b5c7e3d5a3eddc0e7eadd3a511a297118e03d"
+    },
+    {
+      "repository": "LungJuiceCough/auxhud",
+      "path": "README.md",
+      "blob_sha": "e8aef1d456638247d893959daa8e741c4bdc03b5"
+    },
+    {
+      "repository": "SubliminalsTV-Projects/sc-overlay",
+      "path": "README.md",
+      "blob_sha": "06155c27b70d022e657ceef72f6f16cf043b83f2"
+    },
+    {
+      "repository": "dembadger/star-citizen-mobiglass",
+      "path": "src/StarCitizenMobiGlass.App/RemoteScreenServer.cs",
+      "blob_sha": "89d4bfccb9f4c7e87dac6ef1704e450dad3ce555"
+    },
+    {
+      "repository": "citizenspooner/SpoonerSystems-Beta",
+      "path": "LICENSE",
+      "blob_sha": "6d8b07195c4be88c15c420c3abf824117a5bba4f"
+    }
+  ]
+}

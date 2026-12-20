@@ -1,0 +1,35 @@
+name: Implementation task
+description: A scoped SC MFD implementation or investigation task
+title: "[Phase / priority] "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Player outcome
+      description: Concrete behavior this task should deliver.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and evidence
+      description: Link prerequisites, relevant docs, and any permission or hardware gates.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Include useful behavior, failure cases and how to verify them.
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Data flows and permissions
+      description: Name destinations, sent fields, defaults and revocation. State none when applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: handoff
+    attributes:
+      label: Agent handoff
+      description: Bound scope, deliverables, meaningful checks, and next step.
