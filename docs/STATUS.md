@@ -6,7 +6,7 @@ Last updated: 20 December 2026.
 
 Planning baseline prepared from all twelve requested overlay/tool references, the official telemetry/plugin sources, UEX documentation and primary WebRTC/Discord/Tauri documentation. Selected code paths were inspected; no reviewed executable, game, audio session or physical device was run. The repository originally contained LICENSE only. That GPL v3 license is preserved.
 
-The implementation backlog is [#1–#25](https://github.com/cmcintosh/sc-mfd/issues), with dependencies and acceptance criteria. This commit contains documentation and workflow templates only. No app implementation, automated test suite or benchmark exists yet.
+The implementation backlog is [#1–#25](https://github.com/cmcintosh/sc-mfd/issues), with dependencies and acceptance criteria. Issue #2's finite primary-source investigation is documented in the [capability review](API_CAPABILITY_REVIEW.md), [provenance record](evidence/official-api-2026-12-20.json) and [ADR-0001](decisions/ADR-0001-official-api-and-distribution-gates.md). This branch contains documentation only. No app implementation, automated test suite or benchmark exists yet.
 
 ## Decisions
 
@@ -23,7 +23,7 @@ The implementation backlog is [#1–#25](https://github.com/cmcintosh/sc-mfd/iss
 
 | Gate | Owner issue | Required evidence |
 |---|---|---|
-| Official interface/version/use and source-distribution compatibility | #2 | Exact official sources/schema mapping and resolved plan for any CIG artifacts under this GPL repository. |
+| Official interface/version/use and source-distribution compatibility | #2 investigation recorded; #5/#24 retain the product gate | Pinned schema/terms findings are documented. Reconcile release/docs 5.0.4 vs SDK_VERSION Alpha 5.0.0, and resolve rights/distribution arrangement before importing CIG artifacts. No compatibility/legal clearance is claimed. |
 | Windows shell behavior/performance | #6 | Packaged focus, input, transparency, DPI and recovery tests on target system. |
 | Browser TLS trust and LAN pairing | #8 | A usable authenticated setup on target devices; no silent insecure fallback. |
 | Real game/native controls | #5 / #10 | Supported game build, field/action behavior and failure cases measured. |
@@ -32,7 +32,11 @@ The implementation backlog is [#1–#25](https://github.com/cmcintosh/sc-mfd/iss
 
 ## Next work
 
-Document #2's evidence and begin #3's simulator scaffold. Then #4 policy and #6 Windows shell as separate reviewable slices. See the handoff for the copyable prompt. No user decision is required to start this authorized implementation plan; hardware-specific claims remain pending actual device selection/testing.
+Review #2's documentation branch, then begin #3's original simulator scaffold without CIG code/protos/generated artifacts. The investigation is a finite deliverable; its remaining product gates do not block original offline work. Then #4 policy and #6 Windows shell as separate reviewable slices. See the handoff for the copyable prompt. Hardware-specific claims remain pending actual device selection/testing.
+
+## Issue #2 verification
+
+Fresh primary-source reads pinned both official repositories and matching proto blob IDs. The SDK release's annotated tag was resolved to its commit; its reported archive digest was recorded but the archive was not downloaded or verified. The root LICENSE blob remains `f288702d2fa16d3cdf0035b15a9fcbc552cd88e7`. Local relative-link/JSON/code-fence and whitespace checks are the applicable validation for this documentation change. No runtime, packaged-network, Windows, game or device result is implied.
 
 ## Planning verification
 
