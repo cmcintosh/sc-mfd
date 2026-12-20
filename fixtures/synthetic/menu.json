@@ -1,0 +1,22 @@
+[
+  {
+    "protocolVersion": 1,
+    "mode": "simulator",
+    "scenario": "menu",
+    "sessionId": "sim-training-001",
+    "revision": 1,
+    "connection": "simulator",
+    "game": "menu",
+    "actor": null,
+    "vehicle": null,
+    "contract": {
+      "value": "Training circuit \u2014 synthetic objective",
+      "unit": null,
+      "quality": "estimated",
+      "origin": "simulator",
+      "sensitivity": "public_reference",
+      "observedAt": "2026-01-01T00:00:00Z",
+      "sourceVersion": "sc-mfd.synthetic.v1"
+    }
+  }
+]

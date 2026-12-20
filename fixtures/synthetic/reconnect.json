@@ -1,0 +1,90 @@
+[
+  {
+    "protocolVersion": 1,
+    "mode": "simulator",
+    "scenario": "reconnect",
+    "sessionId": "sim-training-001",
+    "revision": 1,
+    "connection": "offline",
+    "game": "seated",
+    "actor": null,
+    "vehicle": null,
+    "contract": {
+      "value": "Training circuit \u2014 synthetic objective",
+      "unit": null,
+      "quality": "estimated",
+      "origin": "simulator",
+      "sensitivity": "public_reference",
+      "observedAt": "2026-01-01T00:00:00Z",
+      "sourceVersion": "sc-mfd.synthetic.v1"
+    }
+  },
+  {
+    "protocolVersion": 1,
+    "mode": "simulator",
+    "scenario": "reconnect",
+    "sessionId": "sim-training-001",
+    "revision": 2,
+    "connection": "connecting",
+    "game": "seated",
+    "actor": null,
+    "vehicle": null,
+    "contract": {
+      "value": "Training circuit \u2014 synthetic objective",
+      "unit": null,
+      "quality": "estimated",
+      "origin": "simulator",
+      "sensitivity": "public_reference",
+      "observedAt": "2026-01-01T00:00:00Z",
+      "sourceVersion": "sc-mfd.synthetic.v1"
+    }
+  },
+  {
+    "protocolVersion": 1,
+    "mode": "simulator",
+    "scenario": "reconnect",
+    "sessionId": "sim-training-002",
+    "revision": 3,
+    "connection": "simulator",
+    "game": "on-foot",
+    "actor": {
+      "health": {
+        "value": 100,
+        "unit": "%",
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      },
+      "oxygen": {
+        "value": 100,
+        "unit": "%",
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      },
+      "alive": {
+        "value": true,
+        "unit": null,
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      }
+    },
+    "vehicle": null,
+    "contract": {
+      "value": "Training circuit \u2014 synthetic objective",
+      "unit": null,
+      "quality": "estimated",
+      "origin": "simulator",
+      "sensitivity": "public_reference",
+      "observedAt": "2026-01-01T00:00:00Z",
+      "sourceVersion": "sc-mfd.synthetic.v1"
+    }
+  }
+]

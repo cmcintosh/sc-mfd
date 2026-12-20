@@ -6,7 +6,7 @@ Last updated: 20 December 2026.
 
 Planning baseline prepared from all twelve requested overlay/tool references, the official telemetry/plugin sources, UEX documentation and primary WebRTC/Discord/Tauri documentation. Selected code paths were inspected; no reviewed executable, game, audio session or physical device was run. The repository originally contained LICENSE only. That GPL v3 license is preserved.
 
-The implementation backlog is [#1–#25](https://github.com/cmcintosh/sc-mfd/issues), with dependencies and acceptance criteria. Issue #2's finite primary-source investigation is documented in the [capability review](API_CAPABILITY_REVIEW.md), [provenance record](evidence/official-api-2026-12-20.json) and [ADR-0001](decisions/ADR-0001-official-api-and-distribution-gates.md). This branch contains documentation only. No app implementation, automated test suite or benchmark exists yet.
+The implementation backlog is [#1–#25](https://github.com/cmcintosh/sc-mfd/issues), with dependencies and acceptance criteria. Issue #2's finite primary-source investigation is documented in the [capability review](API_CAPABILITY_REVIEW.md), [provenance record](evidence/official-api-2026-12-20.json) and [ADR-0001](decisions/ADR-0001-official-api-and-distribution-gates.md). Issue #3 adds an original synthetic-only Rust host/domain, shared React/TypeScript browser view, Windows Tauri shell entry, generated project contracts, nine scenario fixtures and CI. No live game adapter, account, LAN pairing or real action dispatcher exists. See [development](DEVELOPMENT.md) and [dependencies](DEPENDENCIES.md).
 
 ## Decisions
 
@@ -32,7 +32,7 @@ The implementation backlog is [#1–#25](https://github.com/cmcintosh/sc-mfd/iss
 
 ## Next work
 
-Review #2's documentation branch, then begin #3's original simulator scaffold without CIG code/protos/generated artifacts. The investigation is a finite deliverable; its remaining product gates do not block original offline work. Then #4 policy and #6 Windows shell as separate reviewable slices. See the handoff for the copyable prompt. Hardware-specific claims remain pending actual device selection/testing.
+Review #3's simulator branch, then implement #4 policy and #6 Windows shell as separate reviewable slices. The original scaffold does not clear any CIG artifact/live integration gate. Hardware-specific claims remain pending actual device testing.
 
 ## Issue #2 verification
 
@@ -41,3 +41,13 @@ Fresh primary-source reads pinned both official repositories and matching proto 
 ## Planning verification
 
 Source review scope, unresolved URL access and evidence limitations are recorded in RESEARCH.md. Planning checks passed: all relative document links resolve (including the existing repository LICENSE), all 25 issue records exist with resolved dependencies, research metadata parses as JSON, and Markdown code fences/UTF-8 files are valid. Application tests are not applicable to this documentation-only change. Store the resulting commit receipt in the conversation; do not claim runtime validation.
+
+## Issue #3 verification
+
+Implementation-environment checks passed: four portable Rust domain tests; seven Node contract/real-HTTP/checkout-regression tests; generated-contract drift check; TypeScript typecheck; production Vite build; lint → build → lint; portable rustfmt/clippy. HTTP smoke tests exercise actual Rust-served synthetic JSON/assets, exact Host/Origin, traversal and action refusal. Tauri CLI project discovery succeeded; the native environment reports missing Linux WebKit/GTK. Parent independent Linux browser review passed using Playwright plus a temporary tooling-only Chromium: all nine scenario selections, persistent SIM badge, valid zero/false, absent modules, stale transition, no page errors, no nonlocal page requests (14 requests) and no horizontal overflow at 390px; 1280px/390px screenshots were visually checked. This is browser-level evidence, not full-process tracing. Windows compile/runtime, game focus, hardware and full packaged-process egress trace are not claimed. Windows CLI compilation and the repository browser suite are configured in CI but remain unverified until their actual run is observed. Root LICENSE is unchanged.
+
+The simulator contains no game/peer/provider connectors and bundles no external runtime assets. That source-level boundary and HTTP tests are not a full syscall egress audit; ptrace-based tracing is unavailable in this environment, and #4/#25 retain the runtime privacy acceptance.
+
+### PR #27 CI correction
+
+Initial CI run `50661833813` failed before Windows native compilation because generated-contract byte comparisons encountered checkout line-ending drift. The Linux portable steps passed, but its browser setup failed when `ubuntu-latest` moved to unsupported Ubuntu 26.04 for the pinned Playwright version. The correction pins Ubuntu 24.04 and Windows 2022, enforces LF for project text while preserving exact upstream license bytes, and makes generator LF formatting explicit. A regression exercises a Git checkout with `core.autocrlf=true`, runs the actual generator check, then verifies semantic edits and forced CRLF output still fail. The corrected hosted Windows/browser jobs require a fresh observed CI run; no success is inferred from these configuration changes.

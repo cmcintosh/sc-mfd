@@ -1,0 +1,198 @@
+[
+  {
+    "protocolVersion": 1,
+    "mode": "simulator",
+    "scenario": "stale",
+    "sessionId": "sim-training-001",
+    "revision": 1,
+    "connection": "simulator",
+    "game": "seated",
+    "actor": {
+      "health": {
+        "value": 100,
+        "unit": "%",
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      },
+      "oxygen": {
+        "value": 100,
+        "unit": "%",
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      },
+      "alive": {
+        "value": true,
+        "unit": null,
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      }
+    },
+    "vehicle": {
+      "speed": {
+        "value": 120,
+        "unit": "m/s",
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      },
+      "altitude": {
+        "value": 1500,
+        "unit": "m",
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      },
+      "fuel": {
+        "value": 72,
+        "unit": "%",
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      },
+      "shield": {
+        "value": 90,
+        "unit": "%",
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      },
+      "gearDeployed": {
+        "value": false,
+        "unit": null,
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      }
+    },
+    "contract": {
+      "value": "Training circuit \u2014 synthetic objective",
+      "unit": null,
+      "quality": "estimated",
+      "origin": "simulator",
+      "sensitivity": "public_reference",
+      "observedAt": "2026-01-01T00:00:00Z",
+      "sourceVersion": "sc-mfd.synthetic.v1"
+    }
+  },
+  {
+    "protocolVersion": 1,
+    "mode": "simulator",
+    "scenario": "stale",
+    "sessionId": "sim-training-001",
+    "revision": 1,
+    "connection": "stale",
+    "game": "seated",
+    "actor": {
+      "health": {
+        "value": 100,
+        "unit": "%",
+        "quality": "stale",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1",
+        "reason": "synthetic_frozen"
+      },
+      "oxygen": {
+        "value": 100,
+        "unit": "%",
+        "quality": "stale",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1",
+        "reason": "synthetic_frozen"
+      },
+      "alive": {
+        "value": true,
+        "unit": null,
+        "quality": "stale",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1",
+        "reason": "synthetic_frozen"
+      }
+    },
+    "vehicle": {
+      "speed": {
+        "value": 120,
+        "unit": "m/s",
+        "quality": "stale",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1",
+        "reason": "synthetic_frozen"
+      },
+      "altitude": {
+        "value": 1500,
+        "unit": "m",
+        "quality": "stale",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1",
+        "reason": "synthetic_frozen"
+      },
+      "fuel": {
+        "value": 72,
+        "unit": "%",
+        "quality": "stale",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1",
+        "reason": "synthetic_frozen"
+      },
+      "shield": {
+        "value": 90,
+        "unit": "%",
+        "quality": "stale",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1",
+        "reason": "synthetic_frozen"
+      },
+      "gearDeployed": {
+        "value": false,
+        "unit": null,
+        "quality": "stale",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1",
+        "reason": "synthetic_frozen"
+      }
+    },
+    "contract": {
+      "value": "Training circuit \u2014 synthetic objective",
+      "unit": null,
+      "quality": "estimated",
+      "origin": "simulator",
+      "sensitivity": "public_reference",
+      "observedAt": "2026-01-01T00:00:00Z",
+      "sourceVersion": "sc-mfd.synthetic.v1"
+    }
+  }
+]

@@ -1,0 +1,192 @@
+[
+  {
+    "protocolVersion": 1,
+    "mode": "simulator",
+    "scenario": "quantum",
+    "sessionId": "sim-training-001",
+    "revision": 1,
+    "connection": "simulator",
+    "game": "seated",
+    "actor": {
+      "health": {
+        "value": 100,
+        "unit": "%",
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      },
+      "oxygen": {
+        "value": 100,
+        "unit": "%",
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      },
+      "alive": {
+        "value": true,
+        "unit": null,
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      }
+    },
+    "vehicle": {
+      "speed": {
+        "value": 0,
+        "unit": "m/s",
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      },
+      "altitude": {
+        "value": null,
+        "unit": "m",
+        "quality": "unavailable",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1",
+        "reason": "synthetic_missing"
+      },
+      "fuel": {
+        "value": 72,
+        "unit": "%",
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      },
+      "shield": {
+        "value": 90,
+        "unit": "%",
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      },
+      "gearDeployed": {
+        "value": false,
+        "unit": null,
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      }
+    },
+    "contract": {
+      "value": "Synthetic quantum spool",
+      "unit": null,
+      "quality": "estimated",
+      "origin": "simulator",
+      "sensitivity": "public_reference",
+      "observedAt": "2026-01-01T00:00:00Z",
+      "sourceVersion": "sc-mfd.synthetic.v1"
+    }
+  },
+  {
+    "protocolVersion": 1,
+    "mode": "simulator",
+    "scenario": "quantum",
+    "sessionId": "sim-training-001",
+    "revision": 2,
+    "connection": "simulator",
+    "game": "seated",
+    "actor": {
+      "health": {
+        "value": 100,
+        "unit": "%",
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      },
+      "oxygen": {
+        "value": 100,
+        "unit": "%",
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      },
+      "alive": {
+        "value": true,
+        "unit": null,
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      }
+    },
+    "vehicle": {
+      "speed": {
+        "value": 125000,
+        "unit": "m/s",
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      },
+      "altitude": {
+        "value": null,
+        "unit": "m",
+        "quality": "unavailable",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1",
+        "reason": "synthetic_missing"
+      },
+      "fuel": {
+        "value": 72,
+        "unit": "%",
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      },
+      "shield": {
+        "value": 90,
+        "unit": "%",
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      },
+      "gearDeployed": {
+        "value": false,
+        "unit": null,
+        "quality": "estimated",
+        "origin": "simulator",
+        "sensitivity": "public_reference",
+        "observedAt": "2026-01-01T00:00:00Z",
+        "sourceVersion": "sc-mfd.synthetic.v1"
+      }
+    },
+    "contract": {
+      "value": "Synthetic quantum transit",
+      "unit": null,
+      "quality": "estimated",
+      "origin": "simulator",
+      "sensitivity": "public_reference",
+      "observedAt": "2026-01-01T00:00:00Z",
+      "sourceVersion": "sc-mfd.synthetic.v1"
+    }
+  }
+]

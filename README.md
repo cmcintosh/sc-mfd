@@ -2,9 +2,13 @@
 
 A local-first Star Citizen cockpit companion: a compact game overlay, tactile multi-function displays on local devices, and a planning workspace. Windows is the first host platform. Tablets, phones, spare monitors and physical panels are clients of the player's PC.
 
-**Status: planning baseline, 20 December 2026. No application has been implemented or tested yet.**
+**Status: original offline simulator scaffold, 20 December 2026. Portable host, contract and HTTP checks run; native Windows/game/device validation remains pending.**
+
+Start locally: `npm ci --ignore-scripts --no-audit --no-fund`, `npm run build`, then `npm run sim`. Requires Node 24/npm 11 and Rust 1.100.1. Open `http://127.0.0.1:47831`. See [development instructions](docs/DEVELOPMENT.md) for commands, scenarios, desktop entry and limits.
 
 ## Start here
+
+- [Development and simulator](docs/DEVELOPMENT.md), [dependency provenance](docs/DEPENDENCIES.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
 - [Product plan](docs/PRODUCT_PLAN.md): experience, feature scope and priorities.
 - [Overlay research](docs/RESEARCH.md): all twelve requested tools, sources and data-flow findings.

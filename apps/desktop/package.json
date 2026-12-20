@@ -1,0 +1,14 @@
+{
+  "name": "@sc-mfd/desktop",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build --no-bundle --ci --features custom-protocol -- --locked",
+    "info": "tauri info"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1"
+  }
+}

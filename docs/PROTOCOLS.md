@@ -74,3 +74,9 @@ Use a separate protocol and separate process API from the local instrument servi
 | Voice signaling | Restricted WebRTC session setup bound to the accepted member/session. IP candidates are sensitive metadata, transient by default. |
 
 Bound initial text to 4 KiB and data-channel messages to a documented limit (start 16 KiB); reject unknown message types, excessive nesting and compressed payload bombs. Use expiry, per-peer quotas, replay detection and session scoping. Peer-originated messages can never become `ActionIntent` or retrieve a `Reading` from the local hub. Future allowed telemetry sharing requires a new protocol and an explicit approved decision; it is not an extension field silently accepted in v1.
+
+## Implemented simulator subset (issue #3)
+
+The scaffold implements original `packages/contracts/state.schema.json` and `action-intent.schema.json`, generated TypeScript/standalone validators, and typed synthetic Rust frames. This is not CIG's protocol. The simulator state permits only mode/origin `simulator`, synthetic public-reference readings and nine named scenarios. It contains no player identity, credential or gameplay-dispatch capability. The ActionIntent schema is an inert format; semantic authorization, replay/lifetime guards and live dispatch are not implemented.
+
+Read-only `/sim/v1/scenarios`, `/sim/v1/frame/<scenario>/<index>` and `/sim/v1/capabilities` are implemented. The broader `/v1` pairing/stream/action plan above remains future work; both action routes refuse dispatch in this binary. See [development instructions](DEVELOPMENT.md) for exact commands and boundaries.

@@ -1,0 +1,341 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocolVersion",
+    "mode",
+    "scenario",
+    "sessionId",
+    "revision",
+    "connection",
+    "game",
+    "actor",
+    "vehicle",
+    "contract"
+  ],
+  "properties": {
+    "protocolVersion": {
+      "const": 1
+    },
+    "mode": {
+      "const": "simulator"
+    },
+    "scenario": {
+      "enum": [
+        "menu",
+        "on-foot",
+        "eva",
+        "flight",
+        "mining",
+        "quantum",
+        "death",
+        "stale",
+        "reconnect"
+      ]
+    },
+    "sessionId": {
+      "type": "string",
+      "pattern": "^sim-[A-Za-z0-9-]+$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "connection": {
+      "enum": ["simulator", "stale", "offline", "connecting"]
+    },
+    "game": {
+      "enum": ["menu", "on-foot", "eva", "seated", "dead"]
+    },
+    "actor": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["health", "oxygen", "alive"],
+          "properties": {
+            "health": {
+              "$ref": "#/$defs/NumberReading"
+            },
+            "oxygen": {
+              "$ref": "#/$defs/NumberReading"
+            },
+            "alive": {
+              "$ref": "#/$defs/BooleanReading"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "vehicle": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["speed", "altitude", "fuel", "shield", "gearDeployed"],
+          "properties": {
+            "speed": {
+              "$ref": "#/$defs/NumberReading"
+            },
+            "altitude": {
+              "$ref": "#/$defs/NumberReading"
+            },
+            "fuel": {
+              "$ref": "#/$defs/NumberReading"
+            },
+            "shield": {
+              "$ref": "#/$defs/NumberReading"
+            },
+            "gearDeployed": {
+              "$ref": "#/$defs/BooleanReading"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "contract": {
+      "$ref": "#/$defs/StringReading"
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SimState",
+  "$defs": {
+    "NumberReading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit",
+        "quality",
+        "origin",
+        "sensitivity",
+        "observedAt",
+        "sourceVersion"
+      ],
+      "properties": {
+        "value": {
+          "type": ["number", "null"]
+        },
+        "unit": {
+          "type": ["string", "null"]
+        },
+        "quality": {
+          "enum": ["live", "manual", "estimated", "stale", "unavailable"]
+        },
+        "origin": {
+          "const": "simulator"
+        },
+        "sensitivity": {
+          "const": "public_reference"
+        },
+        "observedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+        },
+        "sourceVersion": {
+          "const": "sc-mfd.synthetic.v1"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            },
+            "required": ["reason"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "stale"
+              }
+            }
+          },
+          "then": {
+            "required": ["reason"]
+          }
+        }
+      ]
+    },
+    "BooleanReading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit",
+        "quality",
+        "origin",
+        "sensitivity",
+        "observedAt",
+        "sourceVersion"
+      ],
+      "properties": {
+        "value": {
+          "type": ["boolean", "null"]
+        },
+        "unit": {
+          "type": ["string", "null"]
+        },
+        "quality": {
+          "enum": ["live", "manual", "estimated", "stale", "unavailable"]
+        },
+        "origin": {
+          "const": "simulator"
+        },
+        "sensitivity": {
+          "const": "public_reference"
+        },
+        "observedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+        },
+        "sourceVersion": {
+          "const": "sc-mfd.synthetic.v1"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            },
+            "required": ["reason"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "stale"
+              }
+            }
+          },
+          "then": {
+            "required": ["reason"]
+          }
+        }
+      ]
+    },
+    "StringReading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit",
+        "quality",
+        "origin",
+        "sensitivity",
+        "observedAt",
+        "sourceVersion"
+      ],
+      "properties": {
+        "value": {
+          "type": ["string", "null"]
+        },
+        "unit": {
+          "type": ["string", "null"]
+        },
+        "quality": {
+          "enum": ["live", "manual", "estimated", "stale", "unavailable"]
+        },
+        "origin": {
+          "const": "simulator"
+        },
+        "sensitivity": {
+          "const": "public_reference"
+        },
+        "observedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+        },
+        "sourceVersion": {
+          "const": "sc-mfd.synthetic.v1"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            },
+            "required": ["reason"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "quality": {
+                "const": "stale"
+              }
+            }
+          },
+          "then": {
+            "required": ["reason"]
+          }
+        }
+      ]
+    }
+  }
+}
