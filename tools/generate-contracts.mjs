@@ -4,6 +4,9 @@ import Ajv from "ajv";
 import standaloneCode from "ajv/dist/standalone/index.js";
 import prettier from "prettier";
 import { build } from "esbuild";
+import { fileURLToPath } from "node:url";
+
+const generatorRoot = fileURLToPath(new URL("..", import.meta.url));
 
 const check = process.argv.includes("--check");
 for (const [source, typeName, validatorName] of [
@@ -26,9 +29,10 @@ for (const [source, typeName, validatorName] of [
   const bundled = await build({
     stdin: {
       contents: rawValidator,
-      resolveDir: process.cwd(),
+      resolveDir: generatorRoot,
       sourcefile: "validator.mjs",
     },
+    absWorkingDir: generatorRoot,
     bundle: true,
     write: false,
     format: "esm",
@@ -49,7 +53,10 @@ for (const [source, typeName, validatorName] of [
     ],
   ]) {
     const file = `packages/contracts/src/${name}`;
-    const formatted = await prettier.format(content, { parser });
+    const formatted = await prettier.format(content, {
+      parser,
+      endOfLine: "lf",
+    });
     if (check) {
       if ((await readFile(file, "utf8")) !== formatted)
         throw new Error(`Stale contract output: ${file}`);

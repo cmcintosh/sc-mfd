@@ -1,2 +1,4 @@
-# Preserve exact upstream license files, including their original trailing blank lines.
-licenses/*.txt -whitespace
+# Keep project text and generated contracts deterministic on every checkout.
+* text=auto eol=lf
+# Preserve exact upstream license bytes, including original trailing blank lines.
+licenses/*.txt -text -whitespace
