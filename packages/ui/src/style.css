@@ -177,6 +177,24 @@ dd {
   padding: 16px;
   color: #ffd5ca;
 }
+.network-panel {
+  margin-top: 20px;
+  padding: 12px 20px;
+  border: 1px solid #314354;
+  border-radius: 6px;
+  color: #c3d8e2;
+  line-height: 1.7;
+  font-size: 14px;
+}
+.network-panel summary {
+  min-height: 44px;
+  padding: 10px 0;
+  cursor: pointer;
+  color: #94e7f5;
+}
+.network-panel li {
+  overflow-wrap: anywhere;
+}
 footer {
   font-size: 11px;
   color: #899eaf;

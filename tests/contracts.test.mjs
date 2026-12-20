@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import validate from "../packages/contracts/src/validate-state.mjs";
+import validatePolicy from "../packages/contracts/src/validate-policy.mjs";
 import validateAction from "../packages/contracts/src/validate-action-intent.mjs";
 
 const names = [
@@ -87,4 +88,46 @@ test("action-intent schema is an inert format and validates holds/extra fields",
   assert.equal(validateAction(intent), true);
   assert.equal(validateAction({ ...intent, holdMs: 10001 }), false);
   assert.equal(validateAction({ ...intent, shell: "no" }), false);
+});
+
+test("policy snapshot rejects enabled transports, active connections and data-bearing ledger fields", () => {
+  const baseline = {
+    protocolVersion: 1,
+    mode: "local",
+    activeExternalConnections: 0,
+    capabilities: [
+      "lan_devices",
+      "public_data",
+      "updates",
+      "peer_session",
+      "peer_infrastructure",
+      "microphone",
+      "discord",
+    ].map((capability) => ({ capability, consented: false, available: false })),
+    recentEvents: [
+      { sequence: 1, capability: null, result: "transport_unavailable" },
+    ],
+  };
+  assert.equal(validatePolicy(baseline), true);
+  for (const modify of [
+    (p) => {
+      p.activeExternalConnections = 1;
+    },
+    (p) => {
+      p.capabilities[0].available = true;
+    },
+    (p) => {
+      p.recentEvents[0].body = "synthetic-secret";
+    },
+    (p) => {
+      p.recentEvents[0].result = "https://private.invalid/";
+    },
+    (p) => {
+      p.secret = "synthetic-secret";
+    },
+  ]) {
+    const bad = structuredClone(baseline);
+    modify(bad);
+    assert.equal(validatePolicy(bad), false);
+  }
 });

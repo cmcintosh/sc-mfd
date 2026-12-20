@@ -76,3 +76,7 @@ If a future official release explicitly supplies permitted coordinates and trans
 Discord is an optional convenience adapter: open/copy invitations, manually chosen channel links, and potentially supported Social SDK voice/status controls after access and scope validation. It is centralized even when media is end-to-end encrypted. Its SDK can spatialize audio when a game supplies positions; it does not discover Star Citizen coordinates or nearby app users.
 
 Do not use user-token automation, self-bots, a shared bot secret in a desktop binary or automatic telemetry-rich presence. Default account linking is unnecessary. If SDK OAuth is used, follow the official desktop authorization flow and secure token storage. Do not assume a game-oriented SDK accepts an unaffiliated companion app; verify eligibility and license compatibility. Using Discord as invitation/signaling delivery is itself an explicit central-service choice.
+
+## Implemented foundation (#4 partial)
+
+The current synthetic-only host and native IPC enforce [ADR-0002](decisions/ADR-0002-finite-policy-foundation.md). External engines remain unavailable after consent; no LAN/UEX/update/peer/microphone/Discord path is activated. Current UI status is read-only application policy, not device-wide connection monitoring. [Policy validation](POLICY_VALIDATION.md) records the unrun packaged Windows process-tree trace and deny-network gate; #4 and #25 cannot be treated as fully accepted on unit/browser tests alone.

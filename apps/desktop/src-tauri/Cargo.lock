@@ -2289,6 +2289,7 @@ name = "sc-mfd-desktop"
 version = "0.1.0"
 dependencies = [
  "sc-mfd-domain",
+ "sc-mfd-policy",
  "tauri",
  "tauri-build",
 ]
@@ -2297,6 +2298,15 @@ dependencies = [
 name = "sc-mfd-domain"
 version = "0.1.0"
 dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "sc-mfd-policy"
+version = "0.1.0"
+dependencies = [
+ "sc-mfd-domain",
  "serde",
  "serde_json",
 ]

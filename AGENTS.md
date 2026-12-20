@@ -1,6 +1,6 @@
 # Working agreements for coding agents
 
-Read README.md, docs/AGENT_HANDOFF.md, docs/STATUS.md, the relevant issue and its dependencies before editing. This is initially a documentation-only repository. Do not claim a command or application exists until you implement and execute it.
+Read README.md, docs/AGENT_HANDOFF.md, docs/STATUS.md, the relevant issue and its dependencies before editing. The repository now contains an original offline simulator and a partial policy foundation; see STATUS for the implemented scope and pending runtime gates. Do not claim a command or application exists until you implement and execute it.
 
 ## Scope and workflow
 

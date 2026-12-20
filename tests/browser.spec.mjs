@@ -36,6 +36,17 @@ test("shared cockpit renders synthetic scenarios and requests only its local ori
       name: "Game controls unavailable in simulator",
     }),
   ).toBeDisabled();
+  await page.getByText("Connections and privacy", { exact: true }).click();
+  await expect(page.locator(".network-panel")).toContainText(
+    "Active external connections: 0",
+  );
+  await expect(page.locator(".network-panel li")).toHaveCount(7);
+  await expect(page.locator(".network-panel")).toContainText(
+    "microphone: off · unavailable",
+  );
+  await expect(
+    page.locator(".network-panel button, .network-panel input"),
+  ).toHaveCount(0);
   expect(exceptions).toEqual([]);
   expect(destinations.length).toBeGreaterThan(1);
   expect(
@@ -48,6 +59,10 @@ test("phone layout fits the viewport with readable interaction targets", async (
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await expect(page.getByText("SIM • SYNTHETIC DATA")).toBeVisible();
+  await page.getByText("Connections and privacy", { exact: true }).click();
+  await expect(page.locator(".network-panel")).toContainText(
+    "External services are unavailable",
+  );
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
