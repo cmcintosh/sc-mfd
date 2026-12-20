@@ -2,6 +2,8 @@
 
 Reviewed 20 December 2026. This is a feature, architecture and selected-source review, not a certification of binary safety. No reviewed executable was run and no live game or physical device was tested. Project documentation describes intended behavior; selected source can corroborate particular paths, not prove the absence of other traffic. Downloading a public dataset still reveals network metadata to its host.
 
+The later [issue #2 capability review](API_CAPABILITY_REVIEW.md) supersedes this baseline's official-version/provenance assumptions: it pins commits and schema hashes, records a release/docs vs SDK_VERSION mismatch and separates investigation completion from live/distribution clearance.
+
 Truncated links in the request were resolved through GitHub repository search. Links below are the resolved projects. Features, defaults and terms can change; recheck before implementation or reuse.
 
 ## Comparison

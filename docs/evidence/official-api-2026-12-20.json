@@ -1,0 +1,110 @@
+{
+  "reviewed_on": "2026-12-20",
+  "issue": 2,
+  "scope": "Pinned primary-source inspection only. No imported upstream artifacts, running game, downloaded SDK archive or functional validation.",
+  "repositories": [
+    {
+      "repository": "cig-oss/sc-stardeck-plugin",
+      "commit": "8e7c47f9f8834e31eb4363d9aff0d7fbd1ffc78b",
+      "git_tree_sha": "f27899fd84802715c70cf4432d170f3b6efadbac"
+    },
+    {
+      "repository": "cig-oss/starcitizen-sdk",
+      "commit": "6142464dc436238ea2b69ba714de5605272742ea",
+      "git_tree_sha": "d0018587b31eee34cad0de5fdb8e2780cd9e2c55"
+    }
+  ],
+  "official_release": {
+    "tag": "sc-5.0.4",
+    "annotated_tag_object": "f4914974f3db49ba12dbe323d1e8f0a205019339",
+    "peeled_commit": "6142464dc436238ea2b69ba714de5605272742ea",
+    "archive": "starcitizen-sdk-sc-5.0.4.zip",
+    "publisher_reported_sha256": "691f7e2c90d028431185fb01b2addba3d6f8c2f1b532f5392441d4b4dbefdfbc",
+    "archive_downloaded": false,
+    "archive_digest_locally_verified": false
+  },
+  "version_gate": {
+    "status": "unresolved",
+    "docs_label": "5.0.4",
+    "sdk_version_file_game_label": "Star Citizen Alpha 5.0.0",
+    "package": "sc.game.telemetry.v1",
+    "reason": "Official documentation/release label differs from the pinned SDK_VERSION.md. Exact installed game compatibility not established."
+  },
+  "files": [
+    {
+      "repository": "cig-oss/sc-stardeck-plugin",
+      "commit": "8e7c47f9f8834e31eb4363d9aff0d7fbd1ffc78b",
+      "path": "LICENSE",
+      "git_blob_sha": "bb01eb668d95f6085ae550113a8f056e8186299d",
+      "url": "https://github.com/cig-oss/sc-stardeck-plugin/blob/8e7c47f9f8834e31eb4363d9aff0d7fbd1ffc78b/LICENSE"
+    },
+    {
+      "repository": "cig-oss/sc-stardeck-plugin",
+      "commit": "8e7c47f9f8834e31eb4363d9aff0d7fbd1ffc78b",
+      "path": "crates/sc-telemetry-proto/proto/sc/game/telemetry/v1/api.proto",
+      "git_blob_sha": "37d108bfbfcd1f46a417e628ec3a1301782db946",
+      "url": "https://github.com/cig-oss/sc-stardeck-plugin/blob/8e7c47f9f8834e31eb4363d9aff0d7fbd1ffc78b/crates/sc-telemetry-proto/proto/sc/game/telemetry/v1/api.proto"
+    },
+    {
+      "repository": "cig-oss/sc-stardeck-plugin",
+      "commit": "8e7c47f9f8834e31eb4363d9aff0d7fbd1ffc78b",
+      "path": "crates/sc-telemetry-proto/proto/sc/game/telemetry/v1/types.proto",
+      "git_blob_sha": "608b5c7e3d5a3eddc0e7eadd3a511a297118e03d",
+      "url": "https://github.com/cig-oss/sc-stardeck-plugin/blob/8e7c47f9f8834e31eb4363d9aff0d7fbd1ffc78b/crates/sc-telemetry-proto/proto/sc/game/telemetry/v1/types.proto"
+    },
+    {
+      "repository": "cig-oss/sc-stardeck-plugin",
+      "commit": "8e7c47f9f8834e31eb4363d9aff0d7fbd1ffc78b",
+      "path": "crates/sc-field-catalog/fields.toml",
+      "git_blob_sha": "796888403da0958b8a15726073b2cf0083da8f8b",
+      "url": "https://github.com/cig-oss/sc-stardeck-plugin/blob/8e7c47f9f8834e31eb4363d9aff0d7fbd1ffc78b/crates/sc-field-catalog/fields.toml"
+    },
+    {
+      "repository": "cig-oss/starcitizen-sdk",
+      "commit": "6142464dc436238ea2b69ba714de5605272742ea",
+      "path": "README.md",
+      "git_blob_sha": "12d800d1ad1ae24596a2fa2d977cf06fc1406d54",
+      "url": "https://github.com/cig-oss/starcitizen-sdk/blob/6142464dc436238ea2b69ba714de5605272742ea/README.md"
+    },
+    {
+      "repository": "cig-oss/starcitizen-sdk",
+      "commit": "6142464dc436238ea2b69ba714de5605272742ea",
+      "path": "LICENSE",
+      "git_blob_sha": "bb01eb668d95f6085ae550113a8f056e8186299d",
+      "url": "https://github.com/cig-oss/starcitizen-sdk/blob/6142464dc436238ea2b69ba714de5605272742ea/LICENSE"
+    },
+    {
+      "repository": "cig-oss/starcitizen-sdk",
+      "commit": "6142464dc436238ea2b69ba714de5605272742ea",
+      "path": "SDK_VERSION.md",
+      "git_blob_sha": "f2e58e2d0c32c324b642c02dd2bc98bf7d76c362",
+      "url": "https://github.com/cig-oss/starcitizen-sdk/blob/6142464dc436238ea2b69ba714de5605272742ea/SDK_VERSION.md"
+    },
+    {
+      "repository": "cig-oss/starcitizen-sdk",
+      "commit": "6142464dc436238ea2b69ba714de5605272742ea",
+      "path": "SCHEMAS.md",
+      "git_blob_sha": "c0a406af436a3d646915ce8477810d1cb7abe3cf",
+      "url": "https://github.com/cig-oss/starcitizen-sdk/blob/6142464dc436238ea2b69ba714de5605272742ea/SCHEMAS.md"
+    },
+    {
+      "repository": "cig-oss/starcitizen-sdk",
+      "commit": "6142464dc436238ea2b69ba714de5605272742ea",
+      "path": "crates/sc-telemetry-proto/proto/sc/game/telemetry/v1/api.proto",
+      "git_blob_sha": "37d108bfbfcd1f46a417e628ec3a1301782db946",
+      "url": "https://github.com/cig-oss/starcitizen-sdk/blob/6142464dc436238ea2b69ba714de5605272742ea/crates/sc-telemetry-proto/proto/sc/game/telemetry/v1/api.proto"
+    },
+    {
+      "repository": "cig-oss/starcitizen-sdk",
+      "commit": "6142464dc436238ea2b69ba714de5605272742ea",
+      "path": "crates/sc-telemetry-proto/proto/sc/game/telemetry/v1/types.proto",
+      "git_blob_sha": "608b5c7e3d5a3eddc0e7eadd3a511a297118e03d",
+      "url": "https://github.com/cig-oss/starcitizen-sdk/blob/6142464dc436238ea2b69ba714de5605272742ea/crates/sc-telemetry-proto/proto/sc/game/telemetry/v1/types.proto"
+    }
+  ],
+  "mutable_web_sources": [
+    "https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/",
+    "https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/download/"
+  ],
+  "legacy_correction": "The legacy research-snapshot.json calls 8e7c47f9f8834e31eb4363d9aff0d7fbd1ffc78b a git_tree_sha. Fresh Git commit lookup identifies it as a commit; the actual tree is f27899fd84802715c70cf4432d170f3b6efadbac. This record supersedes that single identifier without reclassifying unverified legacy entries."
+}

@@ -8,6 +8,7 @@ A local-first Star Citizen cockpit companion: a compact game overlay, tactile mu
 
 - [Product plan](docs/PRODUCT_PLAN.md): experience, feature scope and priorities.
 - [Overlay research](docs/RESEARCH.md): all twelve requested tools, sources and data-flow findings.
+- [Official API capability review](docs/API_CAPABILITY_REVIEW.md): pinned sources, version mismatch, permitted-use and distribution gates from issue #2.
 - [Architecture](docs/ARCHITECTURE.md) and [protocol contracts](docs/PROTOCOLS.md).
 - [Privacy and networking](docs/PRIVACY_AND_NETWORKING.md): permissions, P2P, voice and Discord.
 - [Interface specification](docs/UX_SPEC.md): original cockpit styling and device behavior.
