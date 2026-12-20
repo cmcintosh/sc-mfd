@@ -366,6 +366,12 @@
       "source": null
     },
     {
+      "name": "sc-mfd-policy",
+      "version": "0.1.0",
+      "license": "GPL-3.0-only",
+      "source": null
+    },
+    {
       "name": "serde",
       "version": "1.0.228",
       "license": "MIT OR Apache-2.0",
@@ -407,5 +413,6 @@
       "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
       "source": "registry+https://github.com/rust-lang/crates.io-index"
     }
-  ]
+  ],
+  "policy_issue": 4
 }

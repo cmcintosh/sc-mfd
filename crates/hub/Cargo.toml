@@ -6,6 +6,7 @@ license.workspace = true
 rust-version.workspace = true
 
 [dependencies]
+sc-mfd-policy = { path = "../policy" }
 sc-mfd-domain = { path = "../domain" }
 serde_json.workspace = true
 tiny_http = "=0.12.0"

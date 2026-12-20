@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import type { SimState } from "../../contracts/src/index";
-import { getFrame } from "./transport";
+import type { SimState, PolicySnapshot } from "../../contracts/src/index";
+import { getFrame, getPolicySnapshot } from "./transport";
 
 const scenarios = [
   "menu",
@@ -50,6 +50,17 @@ export function SimulatorApp() {
   const [frameCount, setFrameCount] = useState(1);
   const [state, setState] = useState<SimState | null>(null);
   const [error, setError] = useState("");
+  const [policy, setPolicy] = useState<PolicySnapshot | null>(null);
+  const [policyError, setPolicyError] = useState(false);
+  useEffect(() => {
+    const abort = new AbortController();
+    getPolicySnapshot(abort.signal)
+      .then(setPolicy)
+      .catch(() => {
+        if (!abort.signal.aborted) setPolicyError(true);
+      });
+    return () => abort.abort();
+  }, []);
   const request = useRef(0);
   useEffect(() => {
     const id = ++request.current;
@@ -165,6 +176,51 @@ export function SimulatorApp() {
           </button>
         </article>
       </section>
+      <details className="network-panel">
+        <summary>Connections and privacy</summary>
+        {policyError && (
+          <p>
+            Connection information is unavailable. No service can be enabled
+            from this view.
+          </p>
+        )}
+        {policy && (
+          <>
+            <p>
+              This simulator uses only this PC. External services are
+              unavailable in this build.
+            </p>
+            <p>
+              Active external connections:{" "}
+              <strong>{policy.activeExternalConnections}</strong>
+            </p>
+            <ul>
+              {policy.capabilities.map((entry) => (
+                <li key={entry.capability}>
+                  {entry.capability.replaceAll("_", " ")}:{" "}
+                  {entry.consented ? "consent recorded" : "off"} ·{" "}
+                  {entry.available ? "available" : "unavailable"}
+                </li>
+              ))}
+            </ul>
+            <p className="muted">
+              No permission changes can be made here. Status at page load;
+              reload to refresh. This is application policy, not a device-wide
+              network audit.
+            </p>
+            {policy.recentEvents.length > 0 && (
+              <ul aria-label="Recent policy decisions">
+                {policy.recentEvents.slice(-5).map((event) => (
+                  <li key={event.sequence}>
+                    Request {event.sequence}:{" "}
+                    {event.result.replaceAll("_", " ")}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
+        )}
+      </details>
       <footer>
         Original synthetic fixtures • No telemetry, account, microphone, peer or
         game-action access • Interface prototype

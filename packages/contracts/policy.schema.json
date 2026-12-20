@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PolicySnapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocolVersion",
+    "mode",
+    "capabilities",
+    "activeExternalConnections",
+    "recentEvents"
+  ],
+  "properties": {
+    "protocolVersion": { "const": 1 },
+    "mode": { "const": "local" },
+    "activeExternalConnections": { "const": 0 },
+    "capabilities": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["capability", "consented", "available"],
+        "properties": {
+          "capability": { "$ref": "#/$defs/Capability" },
+          "consented": { "type": "boolean" },
+          "available": { "const": false }
+        }
+      }
+    },
+    "recentEvents": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sequence", "capability", "result"],
+        "properties": {
+          "sequence": { "type": "integer", "minimum": 1 },
+          "capability": {
+            "anyOf": [{ "$ref": "#/$defs/Capability" }, { "type": "null" }]
+          },
+          "result": {
+            "enum": [
+              "sensitive_data",
+              "invalid_payload",
+              "invalid_consent",
+              "expired_or_revoked",
+              "missing_consent",
+              "transport_unavailable",
+              "method_forbidden",
+              "destination_forbidden",
+              "body_forbidden",
+              "redirect_forbidden",
+              "non_synthetic_source"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Capability": {
+      "enum": [
+        "lan_devices",
+        "public_data",
+        "updates",
+        "peer_session",
+        "peer_infrastructure",
+        "microphone",
+        "discord"
+      ]
+    }
+  }
+}

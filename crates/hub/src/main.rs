@@ -1,5 +1,6 @@
 //! Read-only original simulator host. No game adapter or action dispatcher exists in this binary.
 use sc_mfd_domain::{SCENARIOS, frame};
+use sc_mfd_policy::Policy;
 use std::{
     env, fs, io,
     net::SocketAddr,
@@ -13,6 +14,10 @@ fn send(request: Request, status: u16, content_type: &str, body: Vec<u8>) {
         ("Cache-Control", "no-store"),
         ("X-Content-Type-Options", "nosniff"),
         ("Referrer-Policy", "no-referrer"),
+        (
+            "Permissions-Policy",
+            "microphone=(), camera=(), geolocation=(), display-capture=()",
+        ),
         (
             "Content-Security-Policy",
             "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
@@ -43,7 +48,7 @@ fn header_values<'a>(request: &'a Request, name: &str) -> Vec<&'a str> {
         .collect()
 }
 
-fn handle(request: Request, port: u16, assets: &Path) {
+fn handle(request: Request, port: u16, assets: &Path, policy: &Policy) {
     let hosts = [format!("127.0.0.1:{port}"), format!("localhost:{port}")];
     let incoming_host = header_values(&request, "host");
     let incoming_origin = header_values(&request, "origin");
@@ -66,6 +71,11 @@ fn handle(request: Request, port: u16, assets: &Path) {
         );
     }
     let path = request.url().split('?').next().unwrap_or("").to_string();
+    // No grant/transport mutation is reachable from the browser, even on loopback.
+    if path.starts_with("/sim/v1/network/") {
+        let reason = policy.reject_unavailable();
+        return json(request, 403, serde_json::json!({"error": reason}));
+    }
     if path == "/v1/actions" || path == "/sim/v1/actions" {
         return json(
             request,
@@ -91,6 +101,13 @@ fn handle(request: Request, port: u16, assets: &Path) {
     }
     match path.as_str() {
         "/sim/v1/scenarios" => return json(request, 200, serde_json::json!(SCENARIOS)),
+        "/sim/v1/network" => {
+            return json(
+                request,
+                200,
+                serde_json::to_value(policy.snapshot()).expect("snapshot"),
+            );
+        }
         "/sim/v1/capabilities" => {
             return json(
                 request,
@@ -111,10 +128,15 @@ fn handle(request: Request, port: u16, assets: &Path) {
             Err("invalid_path")
         };
         return match result {
-            Ok(value) => json(
+            Ok(value) if policy.check_simulator_frame(&value).is_ok() => json(
                 request,
                 200,
                 serde_json::to_value(value).expect("frame serializes"),
+            ),
+            Ok(_) => json(
+                request,
+                403,
+                serde_json::json!({"error":"non_synthetic_source"}),
             ),
             Err(reason) => json(request, 404, serde_json::json!({"error":reason})),
         };
@@ -179,8 +201,9 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         .ok_or("expected_tcp_listener")?
         .port();
     println!("SIMULATOR http://127.0.0.1:{port} — synthetic data only; no game access");
+    let policy = Policy::default();
     for request in server.incoming_requests() {
-        handle(request, port, &assets);
+        handle(request, port, &assets, &policy);
     }
     Ok(())
 }

@@ -4,6 +4,7 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
 import { request } from "node:http";
+import validatePolicy from "../packages/contracts/src/validate-policy.mjs";
 import validate from "../packages/contracts/src/validate-state.mjs";
 
 async function start() {
@@ -34,7 +35,7 @@ async function start() {
   processHandle.kill();
   throw new Error(`Host readiness timeout: ${errors}`);
 }
-function raw(url, path, headers = {}, method = "GET") {
+function raw(url, path, headers = {}, method = "GET", body = undefined) {
   return new Promise((resolve, reject) => {
     const req = request(new URL(url), { path, method, headers }, (res) => {
       let body = "";
@@ -46,7 +47,7 @@ function raw(url, path, headers = {}, method = "GET") {
       );
     });
     req.on("error", reject);
-    req.end();
+    req.end(body);
   });
 }
 test("actual Rust HTTP server serves bundled UI and synthetic state, fails closed at boundaries", async (t) => {
@@ -60,6 +61,44 @@ test("actual Rust HTTP server serves bundled UI and synthetic state, fails close
   assert.equal(page.status, 200);
   assert.match(page.body, /<div id="root"/);
   assert.match(page.headers["content-security-policy"], /connect-src 'self'/);
+  assert.match(page.headers["permissions-policy"], /microphone=\(\)/);
+  let policy = JSON.parse((await raw(url, "/sim/v1/network")).body);
+  assert.equal(validatePolicy(policy), true);
+  assert.equal(policy.activeExternalConnections, 0);
+  assert.equal(new Set(policy.capabilities.map((c) => c.capability)).size, 7);
+  assert.ok(policy.capabilities.every((c) => !c.consented && !c.available));
+  const canary = "synthetic-private-test-canary";
+  for (const route of [
+    "consent",
+    "fetch",
+    "peer",
+    "microphone",
+    "discord",
+    "revoke",
+  ]) {
+    const denied = await raw(
+      url,
+      `/sim/v1/network/${route}?url=${canary}`,
+      { "Content-Length": Buffer.byteLength(canary) },
+      "POST",
+      canary,
+    );
+    assert.equal(denied.status, 403);
+    assert.deepEqual(JSON.parse(denied.body), {
+      error: "transport_unavailable",
+    });
+  }
+  assert.equal((await raw(url, "/sim/v1/network", {}, "POST")).status, 405);
+  policy = JSON.parse((await raw(url, "/sim/v1/network")).body);
+  assert.equal(validatePolicy(policy), true);
+  assert.equal(policy.recentEvents.length, 6);
+  assert.ok(
+    policy.recentEvents.every(
+      (e) => e.capability === null && e.result === "transport_unavailable",
+    ),
+  );
+  assert.ok(!JSON.stringify(policy).includes(canary));
+  assert.ok(policy.capabilities.every((c) => !c.consented && !c.available));
   const list = await raw(url, "/sim/v1/scenarios");
   assert.equal(JSON.parse(list.body).length, 9);
   for (const scenario of JSON.parse(list.body)) {

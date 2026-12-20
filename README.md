@@ -2,7 +2,7 @@
 
 A local-first Star Citizen cockpit companion: a compact game overlay, tactile multi-function displays on local devices, and a planning workspace. Windows is the first host platform. Tablets, phones, spare monitors and physical panels are clients of the player's PC.
 
-**Status: original offline simulator scaffold, 20 December 2026. Portable host, contract and HTTP checks run; native Windows/game/device validation remains pending.**
+**Status: original offline simulator with a partial permissions/egress foundation, 20 December 2026. External services remain unavailable. Portable/browser checks and the prior scaffold Windows CLI compilation passed; packaged Windows privacy/runtime, game and device acceptance remain pending.**
 
 Start locally: `npm ci --ignore-scripts --no-audit --no-fund`, `npm run build`, then `npm run sim`. Requires Node 24/npm 11 and Rust 1.100.1. Open `http://127.0.0.1:47831`. See [development instructions](docs/DEVELOPMENT.md) for commands, scenarios, desktop entry and limits.
 
@@ -14,7 +14,7 @@ Start locally: `npm ci --ignore-scripts --no-audit --no-fund`, `npm run build`, 
 - [Overlay research](docs/RESEARCH.md): all twelve requested tools, sources and data-flow findings.
 - [Official API capability review](docs/API_CAPABILITY_REVIEW.md): pinned sources, version mismatch, permitted-use and distribution gates from issue #2.
 - [Architecture](docs/ARCHITECTURE.md) and [protocol contracts](docs/PROTOCOLS.md).
-- [Privacy and networking](docs/PRIVACY_AND_NETWORKING.md): permissions, P2P, voice and Discord.
+- [Privacy and networking](docs/PRIVACY_AND_NETWORKING.md): permissions, P2P, voice and Discord. [Implemented policy scope](docs/decisions/ADR-0002-finite-policy-foundation.md) and [pending trace/deny validation](docs/POLICY_VALIDATION.md) distinguish the current foundation from full privacy acceptance.
 - [Interface specification](docs/UX_SPEC.md): original cockpit styling and device behavior.
 - [Roadmap and issue index](docs/ROADMAP.md).
 - [Local coding-agent handoff](docs/AGENT_HANDOFF.md): copyable starting prompt and review process.

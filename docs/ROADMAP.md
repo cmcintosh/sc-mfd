@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Baseline: 20 December 2026. Planning is complete; implementation has not started. [Master tracker](https://github.com/cmcintosh/sc-mfd/issues/1).
+Baseline: 20 December 2026. Planning is complete; the original offline simulator is implemented and the partial #4 policy foundation is under review. Packaged privacy/runtime and live integration acceptance remain pending; see [status](STATUS.md). [Master tracker](https://github.com/cmcintosh/sc-mfd/issues/1).
 
 ## Delivery sequence
 

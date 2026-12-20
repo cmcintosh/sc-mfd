@@ -15,6 +15,9 @@ const artifacts = [
   "validate-state.d.mts",
   "validate-action-intent.mjs",
   "validate-action-intent.d.mts",
+  "generated-policy.ts",
+  "validate-policy.mjs",
+  "validate-policy.d.mts",
 ];
 
 test("Windows-style Git checkout preserves generated LF and strict drift checks", async () => {
@@ -31,6 +34,7 @@ test("Windows-style Git checkout preserves generated LF and strict drift checks"
     const paths = [
       "packages/contracts/state.schema.json",
       "packages/contracts/action-intent.schema.json",
+      "packages/contracts/policy.schema.json",
       ...artifacts.map((name) => `packages/contracts/src/${name}`),
     ];
     for (const path of paths)

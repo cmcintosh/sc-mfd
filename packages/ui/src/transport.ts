@@ -1,7 +1,28 @@
-import { parseSimState, type SimState } from "../../contracts/src/index";
+import {
+  parseSimState,
+  parsePolicySnapshot,
+  type SimState,
+  type PolicySnapshot,
+} from "../../contracts/src/index";
 
 type Frame = { state: SimState; frameIndex: number; frameCount: number };
 const desktop = "__TAURI_INTERNALS__" in window;
+
+export async function getPolicySnapshot(
+  signal?: AbortSignal,
+): Promise<PolicySnapshot> {
+  if (desktop) {
+    const { invoke } = await import("@tauri-apps/api/core");
+    return parsePolicySnapshot(await invoke("policy_snapshot"));
+  }
+  const response = await fetch("/sim/v1/network", {
+    signal,
+    credentials: "omit",
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error("Local policy unavailable");
+  return parsePolicySnapshot(await response.json());
+}
 
 export async function getFrame(
   scenario: string,
