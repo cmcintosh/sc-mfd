@@ -1,0 +1,26 @@
+# Scaffold dependency provenance
+
+Selected for issue #3 on 20 December 2026. Root LICENSE is unchanged. All simulator contracts, fixtures, host/UI code and the build-time icon are original work. There is no imported CIG SDK, proto, generated CIG client, game artwork, downloaded font or copied overlay implementation.
+
+| Component | Pinned direct version | Upstream license / role |
+|---|---|---|
+| Rust | 1.100.1 | MIT OR Apache-2.0 toolchain; rust-toolchain.toml. |
+| serde / serde_json | 1.0.228 / 1.0.145 | MIT OR Apache-2.0; typed domain and JSON. |
+| tiny_http | 0.12.0 | MIT OR Apache-2.0; loopback HTTP parsing/serving. |
+| React / React DOM | 19.3.1 | MIT; bundled local UI. |
+| Tauri Rust / build | 2.13.0 / 2.8.1 | MIT OR Apache-2.0; Windows-only shell entry/build tooling. |
+| Tauri JS API / CLI | 2.13.0 / 2.13.1 | MIT OR Apache-2.0; local IPC and development CLI. |
+| TypeScript | 7.1.2 | Apache-2.0; development typecheck. |
+| Vite | 8.4.4 | MIT; local development/bundling. |
+| AJV | 8.20.0 | MIT; project-schema validator generation. |
+| json-schema-to-typescript | 16.0.0 | MIT; project-schema type generation. |
+| esbuild | 0.27.1 | MIT; bundles validator helpers before runtime. |
+| Playwright Test | 1.57.0 | Apache-2.0; optional browser/CI checks, no application runtime. |
+| Prettier | 3.7.4 | MIT; formatting. |
+| React type declarations | @types/react 19.3.4 / @types/react-dom 19.3.0 | MIT; development declarations. |
+
+Exact registry URLs and integrity checksums are in package-lock.json; the portable and desktop Rust graphs are in their respective Cargo.lock files. [Machine-readable scaffold inventory](evidence/scaffold-dependencies.json) records installed Node manifest license metadata and the portable Rust graph. Those metadata are an inventory aid, not replacement license text. Preserve upstream license notices when packaging a release; final distribution/SBOM/license-file assembly remains a #24 gate. Desktop transitive dependencies are resolved by its lockfile but have not been compiled or fully audited here. No claim of redistribution approval for a final desktop installer is made.
+
+Primary upstream project/license locations: [Rust](https://github.com/rust-lang/rust), [serde](https://github.com/serde-rs/serde), [serde_json](https://github.com/serde-rs/json), [tiny_http](https://github.com/tiny-http/tiny-http), [React](https://github.com/facebook/react), [Tauri](https://github.com/tauri-apps/tauri), [TypeScript](https://github.com/microsoft/TypeScript), [Vite](https://github.com/vitejs/vite), [AJV](https://github.com/ajv-validator/ajv), [json-schema-to-typescript](https://github.com/bcherny/json-schema-to-typescript), [esbuild](https://github.com/evanw/esbuild), [Prettier](https://github.com/prettier/prettier).
+
+[Third-party notices](../THIRD_PARTY_NOTICES.md) and checked-in MIT texts cover the helpers included in generated source. Generated validators contain bundled MIT-licensed AJV helpers from the selected installed package; types/validators are derived exclusively from our original JSON schemas. Development dependency downloads and CI network access are separate from the application's runtime policy. System fonts and CSS/SVG/text are used; no font service or CDN is contacted at runtime.

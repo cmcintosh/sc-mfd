@@ -54,7 +54,7 @@ Art rights are separate from source rights. The SDK README mentions a separate a
 
 ## Intended dependency and asset inventory
 
-This repository currently contains documentation only. There is no lockfile, selected runtime version, downloaded font, reference dataset or distributable application. A candidate is not an approved dependency. Exact resolved versions, source licenses and transitive notices must be recorded when selected in #3 or the owning feature issue.
+At the #2 investigation baseline the repository contained documentation only, with no lockfile, selected runtime version, downloaded font, reference dataset or distributable application. The later #3 scaffold selection is recorded in [dependency provenance](DEPENDENCIES.md). A candidate is not an approved dependency. Exact resolved versions, source licenses and transitive notices must be recorded when selected in #3 or the owning feature issue.
 
 | Component/input | Status today | Rights/provenance work before use |
 |---|---|---|

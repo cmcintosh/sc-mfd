@@ -1,0 +1,1 @@
+{ "identifier": "simulator", "description": "Synthetic display only; no filesystem, shell, network or game plugins.", "windows": ["main"], "permissions": [] }

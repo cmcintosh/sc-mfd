@@ -45,7 +45,7 @@ The project manager will review the GitHub diff and return specific feedback.
 
 Fetch current main, issue discussion, PR reviews and current branch head first. Respect other work. Resolve feedback with small commits and reply with file/line and verification evidence. Do not silently change stack, policy or protocol to get a check passing. Update the decision record when a material constraint changes. Recheck the current primary docs before changing a game-version adapter or external SDK.
 
-The repo currently contains planning documents and the original LICENSE only; build commands will be established by #3. Examples in PROTOCOLS are intended contracts, not an installed SDK. Existing issues are not evidence that their features exist.
+The repo now includes an original synthetic-only scaffold; see DEVELOPMENT.md for actual commands and STATUS.md for performed checks. The full PROTOCOLS design is broader than the implemented /sim/v1 subset. Existing issues are not evidence that their features exist.
 
 ## Definition of done for a slice
 

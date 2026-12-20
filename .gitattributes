@@ -1,0 +1,2 @@
+# Preserve exact upstream license files, including their original trailing blank lines.
+licenses/*.txt -whitespace

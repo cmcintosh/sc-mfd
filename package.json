@@ -1,0 +1,49 @@
+{
+  "name": "sc-mfd",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "workspaces": [
+    "apps/web",
+    "apps/desktop",
+    "packages/contracts",
+    "packages/ui"
+  ],
+  "scripts": {
+    "contracts:generate": "node tools/generate-contracts.mjs",
+    "contracts:check": "node tools/generate-contracts.mjs --check",
+    "typecheck": "tsc --noEmit",
+    "lint": "npm run typecheck && npm run contracts:check && npm run format:check",
+    "format": "prettier --write apps/web apps/desktop/package.json packages tools tests package.json tsconfig.json .github/workflows/checks.yml playwright.config.mjs",
+    "format:check": "prettier --check apps/web apps/desktop/package.json packages tools tests package.json tsconfig.json .github/workflows/checks.yml playwright.config.mjs",
+    "build": "npm run contracts:check && vite build --config apps/web/vite.config.ts",
+    "dev:web": "vite --config apps/web/vite.config.ts",
+    "sim": "cargo run --locked -p sc-mfd-hub -- --assets apps/web/dist",
+    "test": "cargo build --locked -p sc-mfd-hub && node --test tests/*.test.mjs",
+    "test:http": "cargo build --locked -p sc-mfd-hub && node --test tests/http.test.mjs",
+    "desktop:dev": "npm --workspace @sc-mfd/desktop run dev",
+    "desktop:build": "npm --workspace @sc-mfd/desktop run build",
+    "test:contracts": "node --test tests/contracts.test.mjs",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.13.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.57.0",
+    "@tauri-apps/cli": "2.13.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "ajv": "8.20.0",
+    "esbuild": "0.27.1",
+    "json-schema-to-typescript": "16.0.0",
+    "prettier": "3.7.4",
+    "typescript": "7.1.2",
+    "vite": "8.4.4"
+  }
+}

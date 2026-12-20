@@ -1,0 +1,90 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import validate from "../packages/contracts/src/validate-state.mjs";
+import validateAction from "../packages/contracts/src/validate-action-intent.mjs";
+
+const names = [
+  "menu",
+  "on-foot",
+  "eva",
+  "flight",
+  "mining",
+  "quantum",
+  "death",
+  "stale",
+  "reconnect",
+];
+async function fixture(name) {
+  return JSON.parse(
+    await readFile(
+      new URL(`../fixtures/synthetic/${name}.json`, import.meta.url),
+    ),
+  );
+}
+test("every synthetic scenario frame satisfies the versioned state contract", async () => {
+  for (const name of names)
+    for (const state of await fixture(name)) {
+      assert.equal(validate(state), true, JSON.stringify(validate.errors));
+      assert.equal(state.scenario, name);
+    }
+});
+test("zero/false remain values while absent modules and unknown altitude stay null", async () => {
+  const [parked, flying] = await fixture("flight");
+  assert.equal(parked.vehicle.speed.value, 0);
+  assert.equal(parked.vehicle.altitude.value, 0);
+  assert.equal(flying.vehicle.gearDeployed.value, false);
+  assert.equal((await fixture("menu"))[0].actor, null);
+  assert.equal((await fixture("on-foot"))[0].vehicle, null);
+  assert.equal((await fixture("quantum"))[0].vehicle.altitude.value, null);
+});
+test("contract rejects version/source confusion, absent required fields and unknown fields", async () => {
+  const baseline = (await fixture("flight"))[0];
+  for (const modify of [
+    (s) => {
+      s.protocolVersion = 2;
+    },
+    (s) => {
+      s.mode = "live";
+    },
+    (s) => {
+      s.vehicle.speed.origin = "game_api";
+    },
+    (s) => {
+      delete s.actor;
+    },
+    (s) => {
+      s.gameSecret = "never";
+    },
+    (s) => {
+      s.vehicle.speed.quality = "unavailable";
+    },
+  ]) {
+    const bad = structuredClone(baseline);
+    modify(bad);
+    assert.equal(validate(bad), false);
+  }
+});
+test("stale fixture retains sequence and reconnect clears modules before a new session", async () => {
+  const [before, stale] = await fixture("stale");
+  assert.equal(before.revision, stale.revision);
+  assert.equal(stale.vehicle.speed.quality, "stale");
+  const [offline, connecting, reconnected] = await fixture("reconnect");
+  assert.equal(offline.actor, null);
+  assert.equal(connecting.vehicle, null);
+  assert.equal(reconnected.connection, "simulator");
+  assert.notEqual(offline.sessionId, reconnected.sessionId);
+});
+test("action-intent schema is an inert format and validates holds/extra fields", () => {
+  const intent = {
+    protocolVersion: 1,
+    requestId: "request-1",
+    sessionId: "sim-training-001",
+    actionId: "not-dispatched",
+    createdAt: "2026-01-01T00:00:00Z",
+    expiresAt: "2026-01-01T00:00:01Z",
+  };
+  assert.equal(validateAction(intent), true);
+  assert.equal(validateAction({ ...intent, holdMs: 10001 }), false);
+  assert.equal(validateAction({ ...intent, shell: "no" }), false);
+});
