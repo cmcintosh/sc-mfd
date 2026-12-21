@@ -6,7 +6,8 @@ Selected for issue #3 on 20 December 2026. Root LICENSE is unchanged. All simula
 |---|---|---|
 | Rust | 1.100.1 | MIT OR Apache-2.0 toolchain; rust-toolchain.toml. |
 | serde / serde_json | 1.0.228 / 1.0.145 | MIT OR Apache-2.0; typed domain and JSON. |
-| tiny_http | 0.12.0 | MIT OR Apache-2.0; loopback HTTP parsing/serving. |
+| Hyper / hyper-util / http-body-util | 1.13.1 / 0.1.22 / 0.1.5 | MIT; bounded HTTP/1 loopback serving, server-only features. |
+| Tokio | 1.55.0 | MIT; current-thread IO/time runtime, no multi-thread runtime or process feature. |
 | React / React DOM | 19.3.1 | MIT; bundled local UI. |
 | Tauri Rust / build | 2.13.0 / 2.8.1 | MIT OR Apache-2.0; Windows-only shell entry/build tooling. |
 | Tauri JS API / CLI | 2.13.0 / 2.13.1 | MIT OR Apache-2.0; local IPC and development CLI. |
@@ -26,3 +27,7 @@ Primary upstream project/license locations: [Rust](https://github.com/rust-lang/
 [Third-party notices](../THIRD_PARTY_NOTICES.md) and checked-in MIT texts cover the helpers included in generated source. Generated validators contain bundled MIT-licensed AJV helpers from the selected installed package; types/validators are derived exclusively from our original JSON schemas. Development dependency downloads and CI network access are separate from the application's runtime policy. System fonts and CSS/SVG/text are used; no font service or CDN is contacted at runtime.
 
 Issue #4 adds only the original GPL-3.0-only workspace crate `sc-mfd-policy` (0.1.0), using the existing serde/serde_json/domain dependencies and Rust standard-library synchronization. Both Rust lockfiles include that path dependency; no new registry/network/media/cryptography dependency was added. The machine-readable portable inventory includes it. Hosted #3 Windows compilation has since passed (run 50662297552); that does not imply an audit of desktop transitive licenses or acceptance of later revisions.
+
+## Issue #29 transport correction
+
+The portable HTTP host replaces tiny_http 0.12.0 with the server-only stack above after a reproduced reader-scheduling stall. [ADR-0004](decisions/ADR-0004-bounded-loopback-http.md) records the causal control, finite resource limits and unchanged data boundaries. [Pinned graph/features/checksums](evidence/http-transport-2026-12-21.json) and the refreshed portable inventory describe all resolved packages, including target-specific packages that may not be linked. Exact direct upstream MIT license texts are preserved under `licenses/`; [notices](../THIRD_PARTY_NOTICES.md) link them. No fork, game artifact, runtime asset download or outbound HTTP client is added. Native desktop dependencies are unchanged. Registry/tool provisioning remains separate from offline application runtime. Full binary/transitive-license assembly and process tracing remain pending #24/#25.

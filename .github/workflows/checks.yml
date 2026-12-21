@@ -48,4 +48,5 @@ jobs:
       - run: rustup toolchain install 1.100.1 --profile minimal
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run build
+      - run: npm run test:http
       - run: npm run desktop:build

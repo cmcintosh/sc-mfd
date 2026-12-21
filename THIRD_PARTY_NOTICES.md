@@ -8,3 +8,12 @@ The generated standalone validators under `packages/contracts/src/validate-*.mjs
 - esbuild — copyright Evan Wallace; [MIT license](licenses/ESBUILD-MIT.txt).
 
 Preserve these notices and license texts with those source files and distributable builds containing them. Other dependencies are downloaded through their package managers and carry their own notices/licenses; resolved versions and inventory are documented in [dependency provenance](docs/DEPENDENCIES.md). Full installer/SBOM/transitive-license assembly and desktop release clearance remain pending #24. This source notice is not a claim that a final installer has been audited.
+
+The portable simulator's HTTP server uses these pinned MIT dependencies (issue #29):
+
+- Hyper 1.13.1 — [upstream MIT text](licenses/HYPER-MIT.txt).
+- hyper-util 0.1.22 — [upstream MIT text](licenses/HYPER-UTIL-MIT.txt).
+- http-body-util 0.1.5 — [upstream MIT text](licenses/HTTP-BODY-UTIL-MIT.txt).
+- Tokio 1.55.0 — [upstream MIT text](licenses/TOKIO-MIT.txt).
+
+The source does not vendor their implementation. Preserve their notices and the applicable transitive dependency licenses when assembling a distributable; the final release/SBOM gate above remains open.
