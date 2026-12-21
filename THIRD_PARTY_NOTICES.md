@@ -17,3 +17,5 @@ The portable simulator's HTTP server uses these pinned MIT dependencies (issue #
 - Tokio 1.55.0 — [upstream MIT text](licenses/TOKIO-MIT.txt).
 
 The source does not vendor their implementation. Preserve their notices and the applicable transitive dependency licenses when assembling a distributable; the final release/SBOM gate above remains open.
+
+The Windows shell experiment optionally links tauri-plugin-global-shortcut 2.3.1 and global-hotkey 0.7.0. Both offer MIT OR Apache-2.0; this repository preserves their selected MIT notices in [TAURI-GLOBAL-SHORTCUT-MIT.txt](licenses/TAURI-GLOBAL-SHORTCUT-MIT.txt) and [GLOBAL-HOTKEY-MIT.txt](licenses/GLOBAL-HOTKEY-MIT.txt). Preserve all applicable notices in a distribution. The complete native graph, including existing Tauri/tray dependencies and target-specific libraries, still needs the release assembly/audit tracked in #24.

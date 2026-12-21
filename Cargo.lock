@@ -179,6 +179,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "sc-mfd-overlay"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "sc-mfd-policy"
 version = "0.1.0"
 dependencies = [
