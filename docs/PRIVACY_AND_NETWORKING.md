@@ -80,3 +80,7 @@ Do not use user-token automation, self-bots, a shared bot secret in a desktop bi
 ## Implemented foundation (#4 partial)
 
 The current synthetic-only host and native IPC enforce [ADR-0002](decisions/ADR-0002-finite-policy-foundation.md). External engines remain unavailable after consent; no LAN/UEX/update/peer/microphone/Discord path is activated. Current UI status is read-only application policy, not device-wide connection monitoring. [Policy validation](POLICY_VALIDATION.md) records the unrun packaged Windows process-tree trace and deny-network gate; #4 and #25 cannot be treated as fully accepted on unit/browser tests alone.
+
+## Manual contacts (#32)
+
+All contact handles, names, private notes and standings are `local_personal`; manual authorship does not make these records shareable. They travel only over fixed main-controller local IPC into app-local SQLite, with bounded private temporary copies for validated standard SQLite crash recovery. No contacts reach diagnostics, layout exports, peer DTOs, LAN, Discord or HTTP endpoints. Browser/overlay access is unavailable. No encryption-at-rest or secure-deletion claim is made. [Storage/recovery](CONTACTS_STORAGE.md) records paths, limits, errors and pending Windows/full-process privacy evidence.

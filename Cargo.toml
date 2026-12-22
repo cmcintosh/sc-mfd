@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/domain", "crates/hub", "crates/policy", "crates/overlay"]
+members = ["crates/domain", "crates/hub", "crates/policy", "crates/overlay", "crates/contacts"]
 exclude = ["apps/desktop/src-tauri"]
 resolver = "2"
 

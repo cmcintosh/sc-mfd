@@ -8,3 +8,8 @@ apps/desktop/src-tauri/gen/
 apps/desktop/src-tauri/icons/
 playwright-report/
 test-results/
+
+# Private local contact stores and crash-recovery scratch must never enter source.
+*.sqlite3
+*.sqlite3-*
+.contacts-recovery-*/
