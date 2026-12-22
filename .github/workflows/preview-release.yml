@@ -96,6 +96,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Web build failed' }
           node --test tests/preview-release.test.mjs
           if ($LASTEXITCODE -ne 0) { throw 'Windows packaging boundary tests failed' }
+          cargo test -p sc-mfd-contacts --locked
+          if ($LASTEXITCODE -ne 0) { throw 'Windows contacts storage tests failed' }
           npm run test:http
           if ($LASTEXITCODE -ne 0) { throw 'Windows HTTP tests failed' }
           npm run desktop:build
@@ -209,7 +211,7 @@ jobs:
                 Assert-PreviewZipPath -Name $name -Folder $folder -SourceArchive ($asset.file -ceq $SourceName)
                 if (-not $entries.Add($name) -or (($entry.ExternalAttributes -shr 16) -band 0xF000) -eq 0xA000) { throw 'Duplicate or symlink ZIP entry' }
               }
-              $required = if ($asset.file -ceq $PortableName) { @('SC-MFD.exe', 'LICENSE', 'README-FIRST.md', 'THIRD_PARTY_NOTICES.md', 'build-info.json', 'licenses/dependencies/inventory.json') } else { @('Cargo.toml', 'Cargo.lock', 'package.json', 'package-lock.json', 'LICENSE', 'apps/desktop/src-tauri/Cargo.lock', '.cargo/config.toml', 'BUILD-THIS-SOURCE.md', 'build-info.json', 'preferred-frontend-sources/inventory.json', 'rust-standard-library-source/std/Cargo.toml') }
+              $required = if ($asset.file -ceq $PortableName) { @('SC-MFD.exe', 'LICENSE', 'README-FIRST.md', 'CONTACTS_STORAGE.md', 'THIRD_PARTY_NOTICES.md', 'build-info.json', 'licenses/dependencies/inventory.json') } else { @('Cargo.toml', 'Cargo.lock', 'package.json', 'package-lock.json', 'LICENSE', 'apps/desktop/src-tauri/Cargo.lock', '.cargo/config.toml', 'BUILD-THIS-SOURCE.md', 'build-info.json', 'preferred-frontend-sources/inventory.json', 'rust-standard-library-source/std/Cargo.toml') }
               foreach ($name in $required) { $entry = $zip.GetEntry("$folder/$name"); if ($null -eq $entry -or $entry.Length -le 0) { throw "Missing ZIP payload: $name" } }
               $reader = [IO.StreamReader]::new($zip.GetEntry("$folder/build-info.json").Open())
               try { $inner = $reader.ReadToEnd() | ConvertFrom-Json } finally { $reader.Dispose() }

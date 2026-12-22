@@ -52,3 +52,7 @@ When the component layout is stable, the orchestrator may delegate two asset exp
 Track assets in a manifest: filename, author/tool, date, prompt/brief, source rights, modifications, intended placement, dimensions and accessibility/performance notes. No CIG/RSI logos, extracted ships, copied AuxHUD/Subliminal screens or licensed voices. Avoid readable text baked into art. Supply scalable vectors or lossless/optimized raster derivatives as appropriate and package everything locally.
 
 Acceptance includes side-by-side screenshots at target sizes using synthetic data, keyboard navigation, contrast/focus review, reduced-motion mode and an asset-free fallback. Initial planning does not require generating art before a usable component system exists.
+
+## Implemented manual contacts (#32)
+
+The normal controller includes a private local contact organizer with labeled/icon-bearing Friendly/Neutral/Hostile badges, handle/display-name/notes editor, search/filter and explicit deletion confirmation. Unlisted is distinct from rated Neutral and is evaluated against all contacts, even when filters hide a row. Duplicate/renamed handles retain separate local IDs and are never verified or automatically matched to game players. Failed saves preserve drafts; revision conflicts offer deliberate reload/review. Contacts are unavailable in browser/overlay views. See [storage and recovery](CONTACTS_STORAGE.md).

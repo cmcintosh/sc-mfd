@@ -9,6 +9,12 @@ import { fileURLToPath } from "node:url";
 const exec = promisify(execFile);
 const root = fileURLToPath(new URL("..", import.meta.url));
 const artifacts = [
+  "generated-contacts.ts",
+  "generated-contacts-request.ts",
+  "validate-contacts.mjs",
+  "validate-contacts.d.mts",
+  "validate-contacts-request.mjs",
+  "validate-contacts-request.d.mts",
   "generated-state.ts",
   "generated-action-intent.ts",
   "validate-state.mjs",
@@ -39,6 +45,8 @@ test("Windows-style Git checkout preserves generated LF and strict drift checks"
       "packages/contracts/action-intent.schema.json",
       "packages/contracts/policy.schema.json",
       "packages/contracts/shell.schema.json",
+      "packages/contracts/contacts.schema.json",
+      "packages/contracts/contacts-request.schema.json",
       ...artifacts.map((name) => `packages/contracts/src/${name}`),
     ];
     for (const path of paths)

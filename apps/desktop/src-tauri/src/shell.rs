@@ -41,7 +41,7 @@ pub fn setup(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
-fn allowed_navigation(url: &tauri::Url) -> bool {
+pub(crate) fn allowed_navigation(url: &tauri::Url) -> bool {
     if !url.username().is_empty() || url.password().is_some() || url.query().is_some() {
         return false;
     }

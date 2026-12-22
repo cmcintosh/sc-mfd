@@ -13,6 +13,7 @@ license = "GPL-3.0-only"
 tauri-build = { version = "=2.8.1", features = [] }
 
 [dependencies]
+sc-mfd-contacts = { path = "../../../crates/contacts" }
 sc-mfd-policy = { path = "../../../crates/policy" }
 sc-mfd-overlay = { path = "../../../crates/overlay" }
 serde = { version = "=1.0.228", features = ["derive"] }

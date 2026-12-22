@@ -68,6 +68,10 @@ await cp(
   path.join(root, "docs/POLICY_VALIDATION.md"),
   path.join(portable, "POLICY_VALIDATION.md"),
 );
+await cp(
+  path.join(root, "docs/CONTACTS_STORAGE.md"),
+  path.join(portable, "CONTACTS_STORAGE.md"),
+);
 await safeCopyTree(
   path.join(root, "licenses"),
   path.join(portable, "licenses/project"),
