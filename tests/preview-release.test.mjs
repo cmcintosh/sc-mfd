@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import {
+  cp,
   mkdtemp,
   mkdir,
   readFile,
@@ -166,4 +168,154 @@ test("declared package license alone cannot produce a release notice inventory",
     ),
     notice,
   );
+});
+
+test("real Cargo resolves archived desktop sources inside and outside another workspace", async (t) => {
+  const temp = await mkdtemp(path.join(os.tmpdir(), "sc-mfd-workspace-"));
+  t.after(() => rm(temp, { recursive: true, force: true }));
+  const outer = path.join(temp, "checkout");
+  await mkdir(outer);
+  const production = await readFile(
+    new URL("../apps/desktop/src-tauri/Cargo.toml", import.meta.url),
+    "utf8",
+  );
+  const boundary = production.match(
+    /^\[workspace\]\r?\n[\s\S]*?(?=^\[|$(?![\s\S]))/m,
+  )?.[0];
+  assert.match(
+    boundary ?? "",
+    /^resolver = "3"$/m,
+    "desktop must explicitly retain its edition-2024 standalone resolver",
+  );
+  async function file(relative, contents) {
+    const destination = path.join(outer, relative);
+    await mkdir(path.dirname(destination), { recursive: true });
+    await writeFile(destination, contents);
+  }
+  const desktop = "apps/desktop/src-tauri/Cargo.toml";
+  const legacy =
+    '[package]\nname = "archive-desktop"\nversion = "0.1.0"\nedition = "2024"\n[dependencies]\narchive-shared = { path = "../../../crates/shared" }\n';
+  await file(
+    "Cargo.toml",
+    '[workspace]\nmembers = ["crates/shared"]\nexclude = ["apps/desktop/src-tauri"]\nresolver = "2"\n[workspace.package]\nversion = "0.1.0"\nedition = "2024"\n',
+  );
+  await file(
+    "crates/shared/Cargo.toml",
+    '[package]\nname = "archive-shared"\nversion.workspace = true\nedition.workspace = true\n',
+  );
+  await file("crates/shared/src/lib.rs", "pub const SYNTHETIC: bool = true;\n");
+  await file(desktop, boundary + legacy);
+  await file(
+    "apps/desktop/src-tauri/src/lib.rs",
+    "pub use archive_shared::SYNTHETIC;\n",
+  );
+  function execute(command, args, cwd = outer, expected = 0) {
+    const result = spawnSync(command, args, {
+      cwd,
+      encoding: "utf8",
+      timeout: 20_000,
+      maxBuffer: 1024 * 1024,
+    });
+    assert.ifError(result.error);
+    assert.equal(
+      result.status,
+      expected,
+      `${command} ${args.join(" ")}\n${result.stderr}`,
+    );
+    return result;
+  }
+  execute("cargo", ["generate-lockfile", "--offline"]);
+  execute("cargo", [
+    "generate-lockfile",
+    "--offline",
+    "--manifest-path",
+    desktop,
+  ]);
+  execute("git", ["init", "--quiet"]);
+  execute("git", ["add", "."]);
+  execute("git", [
+    "-c",
+    "user.name=SC MFD fixture",
+    "-c",
+    "user.email=fixture@invalid.local",
+    "commit",
+    "--quiet",
+    "-m",
+    "synthetic source fixture",
+  ]);
+  const archive = path.join(temp, "source.tar");
+  execute("git", ["archive", "--format=tar", "--output", archive, "HEAD"]);
+  const nested = path.join(outer, ".validation/preview-release/source");
+  await mkdir(nested, { recursive: true });
+  execute("tar", ["-xf", archive, "-C", nested]);
+  const before = await readFile(
+    path.join(nested, "apps/desktop/src-tauri/Cargo.lock"),
+  );
+  await writeFile(path.join(nested, desktop), legacy);
+  const failed = spawnSync(
+    "cargo",
+    [
+      "metadata",
+      "--offline",
+      "--locked",
+      "--no-deps",
+      "--format-version",
+      "1",
+      "--manifest-path",
+      desktop,
+    ],
+    { cwd: nested, encoding: "utf8", timeout: 20_000 },
+  );
+  assert.ifError(failed.error);
+  assert.notEqual(
+    failed.status,
+    0,
+    "old manifest must reproduce the nested archive failure",
+  );
+  assert.match(failed.stderr, /believes it's in a workspace/);
+  await writeFile(path.join(nested, desktop), boundary + legacy);
+  const outside = path.join(temp, "extracted-source");
+  await cp(nested, outside, { recursive: true });
+  for (const location of [nested, outside]) {
+    execute(
+      "cargo",
+      [
+        "metadata",
+        "--offline",
+        "--locked",
+        "--no-deps",
+        "--format-version",
+        "1",
+      ],
+      location,
+    );
+    const metadata = JSON.parse(
+      execute(
+        "cargo",
+        [
+          "metadata",
+          "--offline",
+          "--locked",
+          "--format-version",
+          "1",
+          "--manifest-path",
+          desktop,
+        ],
+        location,
+      ).stdout,
+    );
+    assert.equal(
+      path.resolve(metadata.workspace_root),
+      path.resolve(location, "apps/desktop/src-tauri"),
+    );
+    assert.deepEqual(metadata.packages.map((pkg) => pkg.name).sort(), [
+      "archive-desktop",
+      "archive-shared",
+    ]);
+    assert.deepEqual(
+      await readFile(path.join(location, "apps/desktop/src-tauri/Cargo.lock")),
+      before,
+      "archive resolution must not rewrite the lockfile",
+    );
+  }
 });
