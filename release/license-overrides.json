@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "crates": {
+    "alloc-stdlib@0.3.0": {
+      "files": ["licenses/PREVIEW-ALLOC-STDLIB-BSD.txt"],
+      "source": "https://github.com/dropbox/rust-alloc-no-stdlib/blob/0a81fd6928ea3b33c8cd484aa4575d50ffb98012/LICENSE",
+      "reason": "Published subcrate omits the repository license. Exact package VCS revision recorded the containing repository."
+    },
+    "selectors@0.41.0": {
+      "files": ["licenses/PREVIEW-MPL-2.0.txt"],
+      "source": "https://www.mozilla.org/media/MPL/2.0/index.815ca599c9df.txt",
+      "reason": "Published source headers specify Mozilla Public License 2.0 and its canonical URL; package omits the full standard text. Exact unmodified source is vendored."
+    },
+    "tauri-plugin@2.8.1": {
+      "files": [
+        "licenses/PREVIEW-TAURI-PLUGIN-MIT.txt",
+        "licenses/PREVIEW-TAURI-PLUGIN-APACHE.txt"
+      ],
+      "source": "https://github.com/tauri-apps/tauri/tree/e8a798648533627cda58889c09ec970a47e56dc8",
+      "reason": "Published subcrate omits the repository's dual license texts."
+    },
+    "webview2-com@0.39.1": {
+      "files": ["licenses/PREVIEW-WEBVIEW2-RS-MIT.txt"],
+      "source": "https://github.com/wravery/webview2-rs/blob/edc2caf886175ccaebe86078c9cfe1ae2a187328/LICENSE",
+      "reason": "Published workspace subcrate omits repository MIT text."
+    },
+    "webview2-com-sys@0.39.1": {
+      "files": [
+        "licenses/PREVIEW-WEBVIEW2-RS-MIT.txt",
+        "licenses/PREVIEW-WEBVIEW2-SDK-LICENSE.txt",
+        "licenses/PREVIEW-WEBVIEW2-SDK-NOTICE.txt"
+      ],
+      "source": "https://github.com/wravery/webview2-rs/blob/edc2caf886175ccaebe86078c9cfe1ae2a187328/LICENSE",
+      "reason": "Workspace MIT text plus Microsoft SDK notices for the exact matching static loader."
+    },
+    "webview2-com-macros@0.8.1": {
+      "files": ["licenses/PREVIEW-WEBVIEW2-RS-MIT.txt"],
+      "source": "https://github.com/wravery/webview2-rs/blob/dffa41a8a46d3f5565eefbff2de57d38d399f158/LICENSE",
+      "reason": "Published workspace subcrate omits repository MIT text; verified identical license blob at this revision."
+    }
+  },
+  "sdk": {
+    "name": "Microsoft.Web.WebView2",
+    "version": "1.0.3800.47",
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.3800.47/microsoft.web.webview2.1.0.3800.47.nupkg",
+    "nupkgSha256": "56c9f26bdd07916a2d1949fb58a5c7e434dfa1173577dca879206050c4e718db",
+    "loaderPath": "x64/WebView2LoaderStatic.lib",
+    "loaderSha256": "89c6b872783b8f6c3cedbff618adb42082d455c615453ae10cfc753f1e8f25d8",
+    "license": "BSD-3-Clause",
+    "files": [
+      "licenses/PREVIEW-WEBVIEW2-SDK-LICENSE.txt",
+      "licenses/PREVIEW-WEBVIEW2-SDK-NOTICE.txt"
+    ]
+  }
+}

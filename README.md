@@ -2,7 +2,9 @@
 
 A local-first Star Citizen cockpit companion: a compact game overlay, tactile multi-function displays on local devices, and a planning workspace. Windows is the first host platform. Tablets, phones, spare monitors and physical panels are clients of the player's PC.
 
-**Status: original offline simulator with partial permissions/egress boundaries and a Windows overlay experiment, 21 December 2026. External services remain unavailable. Portable/browser checks and prior native Windows CLI compilation passed; the new overlay runtime/compilation evidence is tracked separately, and packaged Windows privacy/runtime, game and device acceptance remain pending.**
+**Status: original offline simulator with partial permissions/egress boundaries and a Windows overlay experiment, 21 December 2026. External services remain unavailable. PR #31's hosted portable/browser checks and native Windows compilation passed. Packaged Windows privacy/runtime, game and device acceptance remain pending.**
+
+For a downloadable Windows test application, see [Releases](https://github.com/cmcintosh/sc-mfd/releases) and the [beginner preview test steps](docs/TESTING_PREVIEW.md). Choose the portable `windows-x64.zip` asset after a preview is published. It requires a separately installed WebView2 runtime; no development tools are needed. Release availability is determined by the actual release page, not by a workflow or this README.
 
 Start locally: `npm ci --ignore-scripts --no-audit --no-fund`, `npm run build`, then `npm run sim`. Requires Node 24/npm 11 and Rust 1.100.1. Open `http://127.0.0.1:47831`. See [development instructions](docs/DEVELOPMENT.md) for commands, scenarios, desktop entry and limits.
 
