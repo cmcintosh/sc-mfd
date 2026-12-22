@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "archives": [
+    {
+      "name": "react-19.3.1",
+      "repository": "react/react",
+      "commit": "61aa00df822d0eb76d0362eb8b6fdd3527693efe",
+      "packages": { "react": "19.3.1", "react-dom": "19.3.1" },
+      "evidence": "npm registry gitHead for react@19.3.1 and react-dom@19.3.1"
+    },
+    {
+      "name": "scheduler-0.28.0",
+      "repository": "react/react",
+      "commit": "1d34f91dfde6bba84d08b683aaba164c7194dacb",
+      "packages": { "scheduler": "0.28.0" },
+      "evidence": "npm registry gitHead for scheduler@0.28.0"
+    },
+    {
+      "name": "tauri-api-2.13.0",
+      "repository": "tauri-apps/tauri",
+      "commit": "fa3ee9f3994658b4c3553fbae2a992ea2ee8fe30",
+      "packages": { "@tauri-apps/api": "2.13.0" },
+      "evidence": "Official @tauri-apps/api-v2.13.0 tag resolved to this commit"
+    }
+  ]
+}

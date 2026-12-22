@@ -1,0 +1,308 @@
+name: Preview release
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/preview-release.yml
+      - tools/release/**
+      - release/**
+      - licenses/**
+      - tests/preview-release.test.mjs
+      - tests/preview-zip-paths.ps1
+      - docs/TESTING_PREVIEW.md
+      - docs/PREVIEW_BUILD.md
+  push:
+    branches: [main]
+    paths:
+      - release/preview.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  simulator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run build
+      - run: cargo fmt --all -- --check
+      - run: cargo test --workspace --locked
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+
+  windows-package:
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Parse PowerShell and execute ZIP path regressions without publication
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tokens = $null
+          $parseErrors = $null
+          foreach ($file in @('tools/trace-windows-policy.ps1', 'tools/release/package-preview.ps1')) {
+            [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD $file), [ref]$tokens, [ref]$parseErrors) | Out-Null
+            if ($parseErrors.Count -gt 0) { throw "PowerShell parse failed: $file" }
+          }
+          $workflow = Get-Content -LiteralPath '.github/workflows/preview-release.yml' -Raw
+          $match = [regex]::Match($workflow, '(?ms)^          # BEGIN TRUSTED PUBLISHER\r?\n(.*?)^          # END TRUSTED PUBLISHER\r?$')
+          if (-not $match.Success) { throw 'Publication block not found' }
+          $publication = [regex]::Replace($match.Groups[1].Value, '(?m)^          ', '')
+          [System.Management.Automation.Language.Parser]::ParseInput($publication, [ref]$tokens, [ref]$parseErrors) | Out-Null
+          if ($parseErrors.Count -gt 0) { $parseErrors | Format-List; throw 'Publication PowerShell parse failed' }
+          & ./tests/preview-zip-paths.ps1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Install fixed build prerequisites
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          rustup toolchain install 1.100.1 --profile minimal --component rust-src --component rust-docs
+          if ($LASTEXITCODE -ne 0) { throw 'Rust installation failed' }
+          npm ci --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { throw 'npm installation failed' }
+          $npmVersion = npm --version
+          if ($LASTEXITCODE -ne 0 -or $npmVersion -cnotmatch '^\d+\.\d+\.\d+$') { throw 'Cannot record npm version' }
+          "SC_MFD_NPM_VERSION=$npmVersion" >> $env:GITHUB_ENV
+      - name: Build, test and assemble unsigned preview
+        id: package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          npm run build
+          if ($LASTEXITCODE -ne 0) { throw 'Web build failed' }
+          node --test tests/preview-release.test.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'Windows packaging boundary tests failed' }
+          npm run test:http
+          if ($LASTEXITCODE -ne 0) { throw 'Windows HTTP tests failed' }
+          npm run desktop:build
+          if ($LASTEXITCODE -ne 0) { throw 'Windows desktop build failed' }
+          node tools/release/prepare-preview.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'Release preparation failed' }
+          & ./tools/release/package-preview.ps1
+          $manifest = Get-Content -LiteralPath 'release/preview.json' -Raw | ConvertFrom-Json
+          if ($manifest.version -cnotmatch '^v\d+\.\d+\.\d+-alpha\.\d+$') { throw 'Invalid artifact version' }
+          "version=$($manifest.version)" >> $env:GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-windows-${{ github.run_id }}-${{ github.sha }}
+          path: |
+            .validation/preview-release/artifacts/sc-mfd-${{ steps.package.outputs.version }}-windows-x64.zip
+            .validation/preview-release/artifacts/sc-mfd-${{ steps.package.outputs.version }}-source.zip
+            .validation/preview-release/artifacts/build-info.json
+            .validation/preview-release/artifacts/SHA256SUMS.txt
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 10
+          compression-level: 0
+          overwrite: true
+
+  publish:
+    # This job never checks out source or executes a file from the artifact.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'cmcintosh/sc-mfd'
+    needs: [simulator, windows-package]
+    runs-on: windows-2022
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: preview-windows-${{ github.run_id }}-${{ github.sha }}
+          path: release-assets
+      - name: Verify draft downloads, then publish prerelease
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: cmcintosh/sc-mfd
+          GH_HOST: github.com
+          GH_PROMPT_DISABLED: "1"
+          EXPECTED_SHA: ${{ github.sha }}
+          EXPECTED_RUN_ID: ${{ github.run_id }}
+        run: |
+          # BEGIN TRUSTED PUBLISHER
+          $ErrorActionPreference = 'Stop'
+          Set-StrictMode -Version Latest
+          $PSNativeCommandUseErrorActionPreference = $false
+          $Repository = 'cmcintosh/sc-mfd'
+          $Sha = $env:EXPECTED_SHA
+          if ($env:GITHUB_EVENT_NAME -cne 'push' -or $env:GITHUB_REF -cne 'refs/heads/main' -or $env:GITHUB_REPOSITORY -cne $Repository -or $env:GH_REPO -cne $Repository -or $Sha -cnotmatch '^[a-f0-9]{40}$' -or $env:EXPECTED_RUN_ID -cnotmatch '^\d+$') { throw 'Publication is restricted to the trusted main push' }
+          function Invoke-Gh([string[]]$Arguments) {
+            $result = & gh @Arguments 2>&1
+            $exitCode = $LASTEXITCODE
+            if ($exitCode -ne 0) { throw "GitHub CLI failed (exit $exitCode); inspect the private draft and rerun this exact workflow if safe" }
+            return ($result -join "`n")
+          }
+          function Get-Api([string]$Endpoint) {
+            return (Invoke-Gh -Arguments @('api', '--hostname', 'github.com', '-H', 'Accept: application/vnd.github+json', '-H', 'X-GitHub-Api-Version: 2022-11-28', $Endpoint) | ConvertFrom-Json)
+          }
+          $headRefs = @(Get-Api "repos/$Repository/git/matching-refs/heads/main" | Where-Object { $_.ref -ceq 'refs/heads/main' })
+          if ($headRefs.Count -ne 1 -or $headRefs[0].object.type -cne 'commit' -or $headRefs[0].object.sha -cne $Sha) { throw 'Main has moved; no release was published. Review this commit before recovery' }
+          $commit = Get-Api "repos/$Repository/git/commits/$Sha"
+          if ($commit.sha -cne $Sha -or $commit.tree.sha -cnotmatch '^[a-f0-9]{40}$') { throw 'Cannot verify source commit/tree' }
+          $manifestFile = Get-Api "repos/$Repository/contents/release/preview.json?ref=$Sha"
+          if ($manifestFile.type -cne 'file' -or $manifestFile.encoding -cne 'base64') { throw 'Release manifest is not a regular JSON file' }
+          $manifest = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($manifestFile.content)) | ConvertFrom-Json
+          if ($manifest.schemaVersion -ne 1 -or $manifest.repository -cne $Repository -or $manifest.version -cnotmatch '^v\d+\.\d+\.\d+-alpha\.\d+$' -or $manifest.target -cne 'x86_64-pc-windows-msvc' -or $manifest.channel -cne 'prerelease') { throw 'Invalid trusted release manifest' }
+          $Version = $manifest.version
+          $PortableName = "sc-mfd-$Version-windows-x64.zip"
+          $SourceName = "sc-mfd-$Version-source.zip"
+          $ExpectedNames = @($PortableName, $SourceName, 'build-info.json', 'SHA256SUMS.txt')
+          $Assets = [IO.Path]::GetFullPath((Join-Path $PWD 'release-assets'))
+          $files = @(Get-ChildItem -LiteralPath $Assets -Force)
+          if ($files.Count -ne 4 -or @($files | Where-Object { $_.PSIsContainer -or $_.Name -cnotin $ExpectedNames -or $_.Length -le 0 -or $_.Length -ge 2GB -or ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0 }).Count -ne 0) { throw 'Artifact must contain exactly the four fixed regular assets under 2 GiB each' }
+          $Info = Get-Content -LiteralPath (Join-Path $Assets 'build-info.json') -Raw | ConvertFrom-Json
+          if ($Info.schemaVersion -ne 1 -or $Info.release -cne $Version -or $Info.repository -cne $Repository -or $Info.commit -cne $Sha -or $Info.tree -cne $commit.tree.sha -or $Info.target -cne $manifest.target -or $Info.channel -cne 'prerelease' -or $Info.unsigned -cne $true -or $Info.buildRun -cne "https://github.com/$Repository/actions/runs/$($env:EXPECTED_RUN_ID)" -or $Info.executable.file -cne 'SC-MFD.exe' -or $Info.executable.machine -cne 'AMD64' -or $Info.executable.subsystem -cne 'WINDOWS_GUI' -or $Info.executable.authenticodePresent -cne $false -or $Info.executable.sha256 -cnotmatch '^[a-f0-9]{64}$' -or $Info.executable.bytes -le 0) { throw 'Build identity does not match this trusted workflow' }
+          # BEGIN ZIP PATH GUARD
+          function Assert-PreviewZipPath([string]$Name, [string]$Folder, [bool]$SourceArchive) {
+              $CredentialPath = $Name -match '(^|/)(credentials|credentials\.toml)(/|$)'
+              # Audited public Rust Windows SDK modules, not user credential stores.
+              $PublicWindowsModule = $SourceArchive -and $Name -cmatch ('^{0}/vendor/windows(?:-sys)?-[0-9]+\.[0-9]+\.[0-9]+/src/Windows/(?:Win32/)?Security/Credentials/(?:UI/)?(?:mod\.rs)?$' -f [regex]::Escape($Folder))
+              if (-not $Name.StartsWith("$Folder/", [StringComparison]::Ordinal) -or $Name -match '(^|/)\.\.(/|$)|(^|/)(\.git|\.validation|\.cache|\.npmrc)(/|$)|:' -or ($CredentialPath -and -not $PublicWindowsModule)) { throw "Unsafe archive path: $Name" }
+          }
+          # END ZIP PATH GUARD
+          $Digests = @{}
+          foreach ($file in $files) { $Digests[$file.Name] = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
+          $lines = @(Get-Content -LiteralPath (Join-Path $Assets 'SHA256SUMS.txt'))
+          $seen = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+          if ($lines.Count -ne 3) { throw 'Expected three checksum records' }
+          foreach ($line in $lines) {
+            if ($line -cnotmatch '^([a-f0-9]{64})  ([a-zA-Z0-9.-]+)$') { throw 'Invalid checksum record' }
+            $digest = $Matches[1]; $name = $Matches[2]
+            if ($name -cnotin @($PortableName, $SourceName, 'build-info.json') -or -not $seen.Add($name) -or $Digests[$name] -cne $digest) { throw 'Checksum set does not match local release files' }
+          }
+          if (@($Info.assets).Count -ne 2) { throw 'Expected exactly two ZIP receipts' }
+          $zipNames = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          foreach ($asset in $Info.assets) {
+            if ($asset.file -cnotin @($PortableName, $SourceName) -or -not $zipNames.Add($asset.file) -or $asset.sha256 -cne $Digests[$asset.file] -or $asset.bytes -ne (Get-Item -LiteralPath (Join-Path $Assets $asset.file)).Length) { throw 'ZIP receipt mismatch' }
+            $folder = if ($asset.file -ceq $PortableName) { "SC-MFD-$Version-windows-x64" } else { "sc-mfd-$Version-source" }
+            $zip = [IO.Compression.ZipFile]::OpenRead((Join-Path $Assets $asset.file))
+            try {
+              $entries = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+              foreach ($entry in $zip.Entries) {
+                $name = $entry.FullName.Replace('\', '/')
+                Assert-PreviewZipPath -Name $name -Folder $folder -SourceArchive ($asset.file -ceq $SourceName)
+                if (-not $entries.Add($name) -or (($entry.ExternalAttributes -shr 16) -band 0xF000) -eq 0xA000) { throw 'Duplicate or symlink ZIP entry' }
+              }
+              $required = if ($asset.file -ceq $PortableName) { @('SC-MFD.exe', 'LICENSE', 'README-FIRST.md', 'THIRD_PARTY_NOTICES.md', 'build-info.json', 'licenses/dependencies/inventory.json') } else { @('Cargo.toml', 'Cargo.lock', 'package.json', 'package-lock.json', 'LICENSE', 'apps/desktop/src-tauri/Cargo.lock', '.cargo/config.toml', 'BUILD-THIS-SOURCE.md', 'build-info.json', 'preferred-frontend-sources/inventory.json', 'rust-standard-library-source/std/Cargo.toml') }
+              foreach ($name in $required) { $entry = $zip.GetEntry("$folder/$name"); if ($null -eq $entry -or $entry.Length -le 0) { throw "Missing ZIP payload: $name" } }
+              $reader = [IO.StreamReader]::new($zip.GetEntry("$folder/build-info.json").Open())
+              try { $inner = $reader.ReadToEnd() | ConvertFrom-Json } finally { $reader.Dispose() }
+              if ($inner.release -cne $Version -or $inner.commit -cne $Sha -or $inner.tree -cne $Info.tree -or $inner.repository -cne $Repository -or $inner.target -cne $Info.target -or $inner.unsigned -cne $true) { throw 'ZIP build identity mismatch' }
+              if ($asset.file -ceq $PortableName) {
+                $entry = $zip.GetEntry("$folder/SC-MFD.exe")
+                if ($entry.Length -ne $Info.executable.bytes) { throw 'Packaged executable length mismatch' }
+                $stream = $entry.Open()
+                try { $digest = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($stream)).ToLowerInvariant() } finally { $stream.Dispose() }
+                if ($digest -cne $Info.executable.sha256) { throw 'Packaged executable digest mismatch' }
+              }
+            } finally { $zip.Dispose() }
+          }
+          $Marker = "<!-- sc-mfd-preview commit=$Sha -->"
+          function Get-Release {
+            $pages = Invoke-Gh -Arguments @('api', '--hostname', 'github.com', '--paginate', '--slurp', "repos/$Repository/releases?per_page=100") | ConvertFrom-Json -NoEnumerate
+            $matches = @(foreach ($page in $pages) { foreach ($item in $page) { if ($item.tag_name -ceq $Version) { $item } } })
+            if ($matches.Count -gt 1) { throw 'Ambiguous release version' }
+            if ($matches.Count -eq 0) { return $null }
+            return $matches[0]
+          }
+          function Assert-Tag([bool]$Required) {
+            $refs = @(Get-Api "repos/$Repository/git/matching-refs/tags/$Version" | Where-Object { $_.ref -ceq "refs/tags/$Version" })
+            if ($refs.Count -eq 0) { if ($Required) { throw 'Published tag is missing' }; return $false }
+            if ($refs.Count -ne 1) { throw 'Ambiguous release tag' }
+            $object = $refs[0].object
+            for ($depth = 0; $object.type -ceq 'tag' -and $depth -lt 5; $depth++) { $object = (Get-Api "repos/$Repository/git/tags/$($object.sha)").object }
+            if ($object.type -cne 'commit' -or $object.sha -cne $Sha) { throw 'Existing tag targets another commit; tags are never moved' }
+            return $true
+          }
+          function Assert-Release($Release, [bool]$Draft, [bool]$Complete) {
+            if ($null -eq $Release -or $Release.tag_name -cne $Version -or $Release.target_commitish -cne $Sha -or $Release.draft -cne $Draft -or $Release.prerelease -cne $true -or $Release.body -isnot [string] -or -not $Release.body.Contains($Marker, [StringComparison]::Ordinal)) { throw 'Release is not this workflow draft; no existing public release is changed' }
+            $remoteNames = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+            foreach ($asset in $Release.assets) {
+              if ($asset.name -cnotin $ExpectedNames -or -not $remoteNames.Add($asset.name) -or $asset.state -cne 'uploaded' -or $asset.id -le 0 -or $asset.size -ne (Get-Item -LiteralPath (Join-Path $Assets $asset.name)).Length) { throw 'Remote asset metadata mismatch; recover the private draft manually' }
+              $digestProperty = $asset.PSObject.Properties['digest']
+              if ($null -ne $digestProperty -and $null -ne $digestProperty.Value -and $digestProperty.Value -cne "sha256:$($Digests[$asset.name])") { throw 'Remote asset digest mismatch; recover the private draft manually' }
+            }
+            if ($Complete -and $remoteNames.Count -ne 4) { throw 'Draft is incomplete; publication refused' }
+          }
+          $tagExists = Assert-Tag -Required $false
+          $release = Get-Release
+          if ($null -eq $release) {
+            if ($tagExists) { throw 'Tag already exists without this draft; choose a new reviewed version or recover manually' }
+            $notes = @(
+              $Marker,
+              "Experimental unsigned SIM-only Windows 11 x64 test build ($Version).",
+              '',
+              'Extract the portable ZIP and read README-FIRST.md before starting SC-MFD.exe.',
+              'Microsoft Edge WebView2 Evergreen Runtime must already be installed. Install the Microsoft Visual C++ 2015–2022 x64 runtime separately if Windows reports a missing VCRUNTIME/MSVCP DLL.',
+              'There is no installer, updater or automatic prerequisite download. No real game connection is included.',
+              'Windows focus/DPI/touch/performance and full process egress validation remain NOT RUN; issues #6 and #24 remain open.',
+              '',
+              "Source commit: $Sha",
+              "Build receipt: https://github.com/$Repository/actions/runs/$($env:EXPECTED_RUN_ID)",
+              'The source ZIP includes project/dependency source and license notices. SHA256SUMS.txt verifies the two ZIPs and build-info.json.'
+            )
+            $notesPath = Join-Path $env:RUNNER_TEMP 'preview-release-notes.md'
+            $notes | Set-Content -LiteralPath $notesPath -Encoding utf8NoBOM
+            $arguments = @('release', 'create', $Version, '--repo', $Repository, '--draft', '--prerelease', '--latest=false', '--target', $Sha, '--title', "SC MFD $Version — experimental SIM preview", '--notes-file', $notesPath)
+            foreach ($name in $ExpectedNames) { $arguments += (Join-Path $Assets $name) }
+            Invoke-Gh -Arguments $arguments | Out-Null
+            $release = Get-Release
+          }
+          Assert-Release -Release $release -Draft $true -Complete $false
+          # A same-commit private draft may resume only after every existing file is downloaded and verified.
+          $download = Join-Path $env:RUNNER_TEMP ([Guid]::NewGuid().ToString('N'))
+          $null = New-Item -ItemType Directory -Path $download
+          foreach ($asset in $release.assets) {
+            Invoke-Gh -Arguments @('release', 'download', $Version, '--repo', $Repository, '--dir', $download, '--pattern', $asset.name) | Out-Null
+            if ((Get-FileHash -LiteralPath (Join-Path $download $asset.name) -Algorithm SHA256).Hash.ToLowerInvariant() -cne $Digests[$asset.name]) { throw 'Downloaded draft digest mismatch; draft remains private' }
+          }
+          $uploadedNames = @($release.assets | ForEach-Object { $_.name })
+          foreach ($name in $ExpectedNames) {
+            if ($name -cnotin $uploadedNames) {
+              Invoke-Gh -Arguments @('release', 'upload', $Version, (Join-Path $Assets $name), '--repo', $Repository) | Out-Null
+              Invoke-Gh -Arguments @('release', 'download', $Version, '--repo', $Repository, '--dir', $download, '--pattern', $name) | Out-Null
+              if ((Get-FileHash -LiteralPath (Join-Path $download $name) -Algorithm SHA256).Hash.ToLowerInvariant() -cne $Digests[$name]) { throw 'Downloaded uploaded digest mismatch; draft remains private' }
+            }
+          }
+          $release = Get-Release
+          Assert-Release -Release $release -Draft $true -Complete $true
+          $null = Assert-Tag -Required $false
+          # Recheck main immediately before the sole public transition.
+          $headRefs = @(Get-Api "repos/$Repository/git/matching-refs/heads/main" | Where-Object { $_.ref -ceq 'refs/heads/main' })
+          if ($headRefs.Count -ne 1 -or $headRefs[0].object.sha -cne $Sha) { throw 'Main moved; verified draft remains private for review' }
+          Invoke-Gh -Arguments @('release', 'edit', $Version, '--repo', $Repository, '--draft=false', '--prerelease', '--latest=false') | Out-Null
+          $release = Get-Release
+          Assert-Release -Release $release -Draft $false -Complete $true
+          $null = Assert-Tag -Required $true
+          if ($release.html_url -cne "https://github.com/$Repository/releases/tag/$Version") { throw 'Unexpected release URL' }
+          $receipt = @("Published $($release.html_url)", "Tag: $Version", "Commit: $Sha")
+          foreach ($name in $ExpectedNames) { $receipt += "$($Digests[$name])  $name" }
+          $receipt | Write-Output
+          $receipt | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8NoBOM
+          # END TRUSTED PUBLISHER

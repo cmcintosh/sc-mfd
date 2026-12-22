@@ -1,3 +1,7 @@
+[workspace]
+# Keep the standalone edition-2024 resolver and stop discovery at archived copies.
+resolver = "3"
+
 [package]
 name = "sc-mfd-desktop"
 version = "0.1.0"

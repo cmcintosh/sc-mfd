@@ -1,5 +1,7 @@
 # Running the original offline simulator
 
+For the portable Windows test download, use [TESTING_PREVIEW.md](TESTING_PREVIEW.md); it needs no build tools. Exact source-bundle contents and release-build commands are in [PREVIEW_BUILD.md](PREVIEW_BUILD.md).
+
 Issue #3 implements a synthetic-only vertical slice: a portable Rust domain/HTTP host, a shared React/TypeScript instrument view, and a Tauri 2 Windows shell entry. It does not connect to Star Citizen, read user files or offer a gameplay dispatcher. The persistent SIM badge and `mode: simulator` contract identify every scenario.
 
 ## Prerequisites and first run
@@ -77,4 +79,4 @@ Open browser `/#overlay-preview` through the labeled link for original visual in
 
 Read [ADR-0003](decisions/ADR-0003-windows-overlay-experiment.md) and complete the [Windows runtime/performance matrix](OVERLAY_VALIDATION.md) before broad layout work. All native runtime/game/frame-time/touch/multi-monitor and full-process privacy rows are NOT RUN. Windows compilation for this revision must be recorded separately from prior successful CI.
 
-The prior transport correction merged in [PR #30](https://github.com/cmcintosh/sc-mfd/pull/30); hosted run [50785361671](https://github.com/cmcintosh/sc-mfd/actions/runs/50785361671) passed Linux portable/browser checks plus Windows real-HTTP tests and native desktop compilation before this overlay revision. Its exact browser deadline/retry settings are unchanged. The combined overlay build still requires its own CI receipt and all native runtime acceptance.
+The prior transport correction merged in [PR #30](https://github.com/cmcintosh/sc-mfd/pull/30). The combined overlay revision merged in [PR #31](https://github.com/cmcintosh/sc-mfd/pull/31); hosted run [50930680064](https://github.com/cmcintosh/sc-mfd/actions/runs/50930680064) passed Linux portable/browser checks plus Windows real-HTTP tests and native desktop compilation. Its exact browser deadline/retry settings are unchanged. All native runtime acceptance remains open; preview publication requires its own successful packaging run.
