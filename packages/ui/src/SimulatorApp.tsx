@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { SimState, PolicySnapshot } from "../../contracts/src/index";
 import { getFrame, getPolicySnapshot } from "./transport";
+import { ShellPanel } from "./ShellPanel";
 
 const scenarios = [
   "menu",
@@ -221,6 +222,7 @@ export function SimulatorApp() {
           </>
         )}
       </details>
+      <ShellPanel />
       <footer>
         Original synthetic fixtures • No telemetry, account, microphone, peer or
         game-action access • Interface prototype

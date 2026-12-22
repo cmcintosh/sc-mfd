@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 use sc_mfd_domain::{SCENARIOS, ScenarioFrame, frame};
 use sc_mfd_policy::{Policy, Snapshot};
+mod shell;
 
 #[tauri::command]
 fn sim_frame(
@@ -26,13 +27,25 @@ fn sim_scenarios() -> Vec<&'static str> {
 }
 
 fn main() {
-    tauri::Builder::default()
+    let builder = tauri::Builder::default()
         .manage(Policy::default())
+        .setup(shell::setup)
         .invoke_handler(tauri::generate_handler![
             sim_frame,
             sim_scenarios,
-            policy_snapshot
-        ])
-        .run(tauri::generate_context!())
-        .expect("Could not start SC MFD simulator window");
+            policy_snapshot,
+            shell::overlay_status,
+            shell::overlay_action
+        ]);
+    builder
+        .build(tauri::generate_context!())
+        .expect("Could not start SC MFD simulator window")
+        .run(|app, event| {
+            if matches!(
+                event,
+                tauri::RunEvent::ExitRequested { .. } | tauri::RunEvent::Exit
+            ) {
+                shell::shutdown(app);
+            }
+        });
 }

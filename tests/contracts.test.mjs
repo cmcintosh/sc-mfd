@@ -1,3 +1,4 @@
+import validateShell from "../packages/contracts/src/validate-shell.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -129,5 +130,41 @@ test("policy snapshot rejects enabled transports, active connections and data-be
     const bad = structuredClone(baseline);
     modify(bad);
     assert.equal(validatePolicy(bad), false);
+  }
+});
+
+test("shell snapshot rejects invented capabilities, unbounded leases and unknown fields", () => {
+  const baseline = {
+    protocolVersion: 1,
+    revision: 0,
+    available: true,
+    mode: "text",
+    animation: false,
+    trayAvailable: true,
+    shortcut: "off",
+    leaseRemainingMs: 30000,
+    error: null,
+  };
+  assert.equal(validateShell(baseline), true);
+  for (const modify of [
+    (s) => {
+      s.mode = "keyboard_injection";
+    },
+    (s) => {
+      s.leaseRemainingMs = 30001;
+    },
+    (s) => {
+      s.leaseRemainingMs = -1;
+    },
+    (s) => {
+      s.credential = "synthetic";
+    },
+    (s) => {
+      s.shortcut = "any_key";
+    },
+  ]) {
+    const bad = structuredClone(baseline);
+    modify(bad);
+    assert.equal(validateShell(bad), false);
   }
 });

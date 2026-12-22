@@ -13,6 +13,7 @@ for (const [source, typeName, validatorName] of [
   ["state", "generated-state", "validate-state"],
   ["action-intent", "generated-action-intent", "validate-action-intent"],
   ["policy", "generated-policy", "validate-policy"],
+  ["shell", "generated-shell", "validate-shell"],
 ]) {
   const schema = JSON.parse(
     await readFile(`packages/contracts/${source}.schema.json`, "utf8"),

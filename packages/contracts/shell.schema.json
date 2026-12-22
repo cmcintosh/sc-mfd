@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ShellSnapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocolVersion",
+    "available",
+    "mode",
+    "animation",
+    "trayAvailable",
+    "shortcut",
+    "leaseRemainingMs",
+    "error",
+    "revision"
+  ],
+  "properties": {
+    "protocolVersion": {
+      "const": 1
+    },
+    "available": {
+      "type": "boolean"
+    },
+    "mode": {
+      "enum": ["hidden", "passive", "pointer", "text", "fault"]
+    },
+    "animation": {
+      "type": "boolean"
+    },
+    "trayAvailable": {
+      "type": "boolean"
+    },
+    "shortcut": {
+      "enum": ["off", "registered", "unavailable"]
+    },
+    "leaseRemainingMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30000
+    },
+    "error": {
+      "enum": [
+        null,
+        "native_transition_failed",
+        "recovery_unavailable",
+        "shortcut_unavailable",
+        "invalid_transition"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}
