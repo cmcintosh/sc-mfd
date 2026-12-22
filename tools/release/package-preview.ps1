@@ -15,8 +15,27 @@ if ($Plan.info.commit -cnotmatch '^[a-f0-9]{40}$' -or $Plan.info.commit -cne $en
 $Artifacts = Join-Path $Stage 'artifacts'
 if (Test-Path -LiteralPath $Artifacts) { throw 'Artifacts already exist; use a fresh build' }
 $null = New-Item -ItemType Directory -Path $Artifacts
+# BEGIN ZIP PATH GUARD
+function Assert-PreviewZipPath([string]$Name, [string]$Folder, [bool]$SourceArchive) {
+    $CredentialPath = $Name -match '(^|/)(credentials|credentials\.toml)(/|$)'
+    # Audited public Rust Windows SDK modules, not user credential stores.
+    $PublicWindowsModule = $SourceArchive -and $Name -cmatch ('^{0}/vendor/windows(?:-sys)?-[0-9]+\.[0-9]+\.[0-9]+/src/Windows/(?:Win32/)?Security/Credentials/(?:UI/)?(?:mod\.rs)?$' -f [regex]::Escape($Folder))
+    if (-not $Name.StartsWith("$Folder/", [StringComparison]::Ordinal) -or $Name -match '(^|/)\.\.(/|$)|(^|/)(\.git|\.validation|\.cache|\.npmrc)(/|$)|:' -or ($CredentialPath -and -not $PublicWindowsModule)) { throw "Unsafe archive path: $Name" }
+}
+# END ZIP PATH GUARD
+# BEGIN ZIP STAGE GUARD
+function Assert-PreviewStage([string]$Directory) {
+    $RootItem = Get-Item -LiteralPath $Directory -Force
+    if (-not $RootItem.PSIsContainer -or ($RootItem.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'ZIP stage root must be a real directory' }
+    # Do not follow links: .NET ZIP creation can dereference them before ZIP checks.
+    foreach ($Item in Get-ChildItem -LiteralPath $Directory -Recurse -Force) {
+        if (($Item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw "ZIP stage symlink/reparse point forbidden: $($Item.Name)" }
+    }
+}
+# END ZIP STAGE GUARD
 function New-CheckedZip([string]$Folder, [string]$Name, [string[]]$Required) {
     $Destination = Join-Path $Artifacts $Name
+    Assert-PreviewStage -Directory (Join-Path $Stage $Folder)
     [IO.Compression.ZipFile]::CreateFromDirectory((Join-Path $Stage $Folder), $Destination, [IO.Compression.CompressionLevel]::Optimal, $true)
     if ((Get-Item -LiteralPath $Destination).Length -ge 2GB) { throw 'Asset exceeds GitHub release limit' }
     $Zip = [IO.Compression.ZipFile]::OpenRead($Destination)
@@ -24,7 +43,7 @@ function New-CheckedZip([string]$Folder, [string]$Name, [string[]]$Required) {
         $Names = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
         foreach ($Entry in $Zip.Entries) {
             $NameInZip = $Entry.FullName.Replace('\', '/')
-            if (-not $NameInZip.StartsWith("$Folder/", [StringComparison]::Ordinal) -or $NameInZip -match '(^|/)\.\.(/|$)|(^|/)(\.git|\.validation|\.cache|\.npmrc|credentials|credentials\.toml)(/|$)|:') { throw "Unsafe archive path: $NameInZip" }
+            Assert-PreviewZipPath -Name $NameInZip -Folder $Folder -SourceArchive ($Folder -ceq $SourceFolder)
             if (-not $Names.Add($NameInZip)) { throw 'Duplicate ZIP entry' }
             $UnixMode = ($Entry.ExternalAttributes -shr 16) -band 0xF000
             if ($UnixMode -eq 0xA000) { throw 'ZIP symlink forbidden' }
