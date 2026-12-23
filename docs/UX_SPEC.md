@@ -2,7 +2,7 @@
 
 ## Visual direction
 
-Aim for a believable instrument panel that is readable during play: recessed MFD glass, purposeful bezel keys, clear switch states and restrained light. Use AuxHUD's tactile philosophy and Subliminal's flexible arrangement as references. Build original geometry, colors, sound, typography and branding. Do not trace their screens or copy manufacturer/game artwork.
+Owner direction (23 December 2026): use two distinct surfaces. Desktop follows Subliminal Overlay's compact, independently arranged/tabbed widget philosophy with an open game center. External displays follow GameGlass's grouped cockpit-panel philosophy with illuminated physical-looking keys, recessed bezels and generous touch targets. AuxHUD remains a secondary reference for tactile restraint. Build original geometry, colors, sound, typography and branding; do not trace screens or copy source, skins or manufacturer/game artwork. See [the concrete visual study and implementation split](UI_DIRECTION.md). The study changes no production renderer or native behavior.
 
 Start with one polished **Flight** theme: dark navy/graphite, cool cyan for normal instrumentation, amber for caution, red for critical, and neutral white text. Theme via tokens so warm Industrial and low-light Military variations can follow. Names are descriptive internal concepts, not CIG manufacturer brands. Never rely on color alone; use labels, shapes and icons. Provide high-contrast, reduced-motion, silent and low-brightness modes.
 
