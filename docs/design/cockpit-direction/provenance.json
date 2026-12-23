@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-23",
+  "kind": "original HTML/CSS browser-capture design evidence",
+  "source": "index.html",
+  "sourceSha256": "f00f22a07ad66b97c997a3d6afb8e7c3dbf57c2f756bd140df77c2c63b330f6a",
+  "author": "SC MFD project design agent",
+  "externalAssets": [],
+  "referenceRole": "Conceptual interaction and visual-language references only; no copied code, artwork or screenshots.",
+  "references": [
+    "https://sc-overlay.subliminal.gg/",
+    "https://gameglass.gg/games/star-citizen"
+  ],
+  "content": "Synthetic example readings, objectives and manually authored contact names; no game/player data.",
+  "files": [
+    {
+      "file": "overlay.png",
+      "bytes": 641401,
+      "sha256": "7620617955f3573b04f4eff07aa47443eb9f9ac964ac868cab4dee1d9db93698",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "tablet.png",
+      "bytes": 263370,
+      "sha256": "48f07f5fd288d0d871730a195fbfc7ce70273c438c3350661eb7a59b9fbf2ee1",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "file": "phone.png",
+      "bytes": 123653,
+      "sha256": "29597dc739b1bcd17c3b66d78f2cef60b737e8a5ab3de87f682c1ba769a01f82",
+      "width": 390,
+      "height": 844
+    }
+  ]
+}
